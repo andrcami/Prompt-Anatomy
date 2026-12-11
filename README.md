@@ -36,7 +36,7 @@ It's built on the published guidance from [Anthropic](https://platform.claude.co
 ```
 .claude-plugin/marketplace.json      # The "andrcami-skills" marketplace (lists the plugins below)
 plugins/prompt-anatomy/              # The Claude Code / Claude plugin
-  .claude-plugin/plugin.json         # Plugin manifest (+ icon.png)
+  .claude-plugin/plugin.json         # Plugin manifest
   README.md                          # What it does, model-ladder sources, what's Claude-only
   skills/prompt-anatomy/             # The skill itself (Agent Skills format)
     SKILL.md                         # Core workflow
@@ -49,6 +49,7 @@ portable/
   system-prompt.md                   # Paste-in version for custom GPTs, Gems, Grok/Claude Projects
   custom-instructions-short.txt      # Under 1,500 chars, for custom-instruction boxes
 INSTALL.md / PUBLISHING.md           # Install + store submission guides
+docs/                                # before-after.gif, icon.png (kept outside the plugin; see PUBLISHING.md)
 scripts/build.sh                     # Builds dist/prompt-anatomy.zip + dist/portable/
 scripts/validate.sh                  # Runs every release check and writes a report
 validation/                          # Validation reports for each release

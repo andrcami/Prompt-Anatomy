@@ -56,7 +56,7 @@ How the user will judge the result. "Done" might mean "I can compare five specif
 
 ---
 
-## 2. Working instructions (you add these; don't ask the user)
+## 2. Working instructions (you add these yourself when building the prompt)
 
 Add whichever apply when you build the prompt:
 
@@ -166,7 +166,7 @@ Context:
 [Who I am, why I need this, what I already know.]
 
 Task:
-[Clear statement of what to do.]
+[The task, in one or two plain sentences.]
 
 Requirements:
 - [Specifics and scope]

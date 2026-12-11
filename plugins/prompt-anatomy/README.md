@@ -26,17 +26,7 @@ More examples are in [`skills/prompt-anatomy/references/examples.md`](skills/pro
 
 ## Install
 
-**Claude Code**
-```
-/plugin marketplace add andrcami/prompt-anatomy
-/plugin install prompt-anatomy@andrcami-skills
-```
-
-**Claude (web, desktop and mobile):** upload the skill zip under Settings → Capabilities → Skills. 
-
-**Grok:** Settings → Skills → New Skill → upload the same zip. It works the same as on Claude.
-
-See the [full install guide](../../INSTALL.md), which also covers ChatGPT and Gemini.
+Prompt Anatomy installs in Claude Code, in the Claude apps (web, desktop and mobile), and in Grok. A copy-paste version is available for ChatGPT and Gemini. For the steps on each platform, follow the [install guide](https://github.com/andrcami/prompt-anatomy/blob/main/INSTALL.md) in the project repository.
 
 ## Where the model advice comes from
 
@@ -62,7 +52,7 @@ Other platforms get generic tiers (top reasoning / default / fast). **Model name
 | Compare 2 models | Where more than one model is reachable | Only through a connected API tool |
 | Memory-aware questions | Skips what Claude already knows about you | Depends on the platform's memory |
 
-The skill folder also includes `agents/openai.yaml`, so it shows up with its name and icon in OpenAI's Codex app. Claude ignores that file.
+The skill folder also includes `agents/openai.yaml`, so it shows up with its name and description in OpenAI's Codex app. Claude ignores that file.
 
 Running prompts on OpenAI, Grok or Gemini models happens only through a connected API tool, never through a browser unless you ask.
 

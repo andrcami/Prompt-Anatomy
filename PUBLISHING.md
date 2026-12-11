@@ -14,13 +14,14 @@ How to list this skill in each platform's store or directory. Checked 2026-11-15
 One listing reaches people on claude.ai, in Cowork and in Claude Code (where it syncs as `prompt-anatomy@synced`).
 
 1. **Requirements:** a paid claude.ai plan (Pro, Max or Ultra; on Team or Enterprise, an Owner submits). The repo must be on GitHub, and should be **public** with this content on **`main`**.
-2. Validate locally: `claude plugin validate plugins/prompt-anatomy --strict --profile directory`. When the portal asks for the plugin's location in the repo, give `plugins/prompt-anatomy`. It already passes, icon included. The portal also runs a safety scan and a policy review, which the CLI doesn't.
+2. Validate locally: `claude plugin validate plugins/prompt-anatomy --profile directory` (or `./scripts/validate.sh`). When the portal asks for the plugin's location in the repo, give `plugins/prompt-anatomy`. The portal also runs a safety scan and a policy review, which the CLI doesn't.
 3. Read the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and the [component support table](https://claude.com/docs/plugins/platform-support). This plugin contains only a skill, which loads everywhere.
 4. Submit at the developer portal: **[claude.ai/directory/manage](https://claude.ai/directory/manage)**. See [Submit a plugin](https://claude.com/docs/plugins/submit#submit-a-plugin).
 5. Each version is reviewed before it's published. For later versions, see [Update a published plugin](https://claude.com/docs/plugins/submit#update-a-published-plugin).
 
 Notes:
-- The icon (`plugins/prompt-anatomy/.claude-plugin/icon.png`) becomes the listing icon **only the first time** you save or submit in the portal, so finalize it before then.
+- **Keep images out of the plugin folder.** The Directory's automated policy check refused v1.1.1 (28 Nov 2026) for "images or fonts that can't be checked", meaning the listing icon and a Codex icon. Since v1.1.2 the plugin folder holds text only, and the icon lives at `docs/icon.png`. The local CLI still warns that there's no icon, and `scripts/validate.sh` lets that one warning through on purpose.
+- **Keep install commands out of the plugin README.** For accounts that aren't Verified, the Directory flags download-and-run commands, so the plugin README links to INSTALL.md instead.
 - Don't rename the plugin (`prompt-anatomy`) after it's published. Change `displayName` instead.
 - Anthropic's own `claude-plugins-official` marketplace doesn't take open submissions.
 
@@ -32,10 +33,10 @@ ChatGPT doesn't install Claude-style skills, so publish the skill as a **custom 
 
 1. Create the GPT as described in [INSTALL.md](INSTALL.md#chatgpt), using `portable/system-prompt.md`, with Web Search on.
 2. Verify your **Builder Profile**: Settings → Builder profile. Verify a name (from billing) or a domain you own. Add links (GitHub) if you like.
-3. Add conversation starters such as "Find me car prices in Malta", "Improve this prompt: …" and "Which model should I use for …?". Upload a profile picture (you can reuse `plugins/prompt-anatomy/.claude-plugin/icon.png`).
+3. Add conversation starters such as "Find me car prices in Malta", "Improve this prompt: …" and "Which model should I use for …?". Upload a profile picture (you can reuse `docs/icon.png`).
 4. **Share → GPT Store**, choose a category (Productivity), and publish. Store listings require a paid plan and are subject to OpenAI's usage policies and review.
 
-For coding agents, OpenAI Codex reads the same `SKILL.md` format, so people can copy `plugins/prompt-anatomy/skills/prompt-anatomy/` into `.agents/skills/` or `~/.codex/skills/`. The skill includes `agents/openai.yaml` (display name, short description, icon and default prompt for the Codex app). OpenAI also keeps a public skills catalog on GitHub ([openai/skills](https://github.com/openai/skills)). Check its contribution guidelines to see whether it accepts community submissions.
+For coding agents, OpenAI Codex reads the same `SKILL.md` format, so people can copy `plugins/prompt-anatomy/skills/prompt-anatomy/` into `.agents/skills/` or `~/.codex/skills/`. The skill includes `agents/openai.yaml` (display name, short description and default prompt for the Codex app). OpenAI also keeps a public skills catalog on GitHub ([openai/skills](https://github.com/openai/skills)). Check its contribution guidelines to see whether it accepts community submissions.
 
 ## 3. Grok
 

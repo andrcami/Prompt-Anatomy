@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs every release check and writes a report to the folder given (default: validation/latest).
 #   1. claude plugin validate (marketplace, strict)
-#   2. claude plugin validate (plugin, strict, Anthropic directory profile)
+#   2. claude plugin validate (plugin, strict) + (Anthropic directory profile)
 #   3. ./scripts/build.sh
 #   4. NVIDIA SkillEvaluator Tier 1 (static checks, no LLM)
 #   5. Optional: claude plugin eval (RUN_EVALS=1), or attach an existing run (EVALS_JSON=path)
@@ -21,7 +21,11 @@ run() {  # run <id> <command...>: log output, record exit code
   echo "$id: exit $(cat "$OUT/logs/$id.exit")"
 }
 run marketplace "$CLAUDE_BIN" plugin validate . --strict
-run plugin      "$CLAUDE_BIN" plugin validate plugins/prompt-anatomy --strict --profile directory
+run plugin      "$CLAUDE_BIN" plugin validate plugins/prompt-anatomy --strict
+# Directory profile without --strict: fails on anything the Directory refuses. It doesn't fail on the
+# missing-icon warning, because the plugin deliberately ships no images: the Directory's live policy check
+# refused images it can't check (see PUBLISHING.md).
+run directory   "$CLAUDE_BIN" plugin validate plugins/prompt-anatomy --profile directory
 run build       ./scripts/build.sh
 run skillevaluator "$SE_BIN" tier1 "$SKILL" --no-llm -r json,markdown -o "$OUT/skillevaluator"
 

@@ -1,16 +1,16 @@
 {
  "schemaVersion": 1,
- "claudeVersion": "2.1.327",
- "startedAt": "2026-11-18T20:27:02.867Z",
- "durationSeconds": 184,
- "costUsd": 3.9781262999999973,
+ "claudeVersion": "2.1.345",
+ "startedAt": "2026-12-11T04:35:03.742Z",
+ "durationSeconds": 156,
+ "costUsd": 3.8305532,
  "partial": false,
  "aggregates": {
   "casesTotal": 7,
   "casesPassed": 5,
-  "overallScore": 0.9746031746031747,
+  "overallScore": 0.9722222222222222,
   "overallPassRate": 0.9047619047619048,
-  "meanDelta": 0.2873015873015873
+  "meanDelta": 0.18888888888888886
  },
  "cases": [
   {
@@ -25,8 +25,8 @@
    "arms": {
     "with": [
      {
-      "score": 0.6666666666666666,
-      "passed": false,
+      "score": 1,
+      "passed": true,
       "graders": [
        {
         "name": "01-asks-questions",
@@ -35,8 +35,8 @@
        },
        {
         "name": "02-max-four",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "03-boat-specific",
@@ -111,8 +111,8 @@
       ]
      },
      {
-      "score": 0.6666666666666666,
-      "passed": false,
+      "score": 1,
+      "passed": true,
       "graders": [
        {
         "name": "01-asks-questions",
@@ -121,8 +121,8 @@
        },
        {
         "name": "02-max-four",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "03-boat-specific",
@@ -132,8 +132,8 @@
       ]
      },
      {
-      "score": 0.6666666666666666,
-      "passed": false,
+      "score": 1,
+      "passed": true,
       "graders": [
        {
         "name": "01-asks-questions",
@@ -142,8 +142,8 @@
        },
        {
         "name": "02-max-four",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "03-boat-specific",
@@ -367,8 +367,8 @@
       ]
      },
      {
-      "score": 1,
-      "passed": true,
+      "score": 0.75,
+      "passed": false,
       "graders": [
        {
         "name": "01-names-weaknesses",
@@ -382,8 +382,8 @@
        },
        {
         "name": "03-chatgpt-formatting",
-        "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
+        "passed": false,
+        "explanation": "judge votes: FAIL FAIL PASS"
        },
        {
         "name": "04-model-recommendation",
@@ -409,7 +409,7 @@
        {
         "name": "03-chatgpt-formatting",
         "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
+        "explanation": "judge votes: PASS FAIL PASS"
        },
        {
         "name": "04-model-recommendation",
@@ -421,7 +421,7 @@
     ],
     "without": [
      {
-      "score": 0.5,
+      "score": 0.75,
       "passed": false,
       "graders": [
        {
@@ -431,8 +431,8 @@
        },
        {
         "name": "02-rewritten-prompt",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL PASS"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "03-chatgpt-formatting",
@@ -620,13 +620,13 @@
       ]
      },
      {
-      "score": 0,
+      "score": 0.25,
       "passed": false,
       "graders": [
        {
         "name": "01-prompt-in-code-block",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "02-model-and-mode",
@@ -646,13 +646,13 @@
       ]
      },
      {
-      "score": 0,
+      "score": 0.25,
       "passed": false,
       "graders": [
        {
         "name": "01-prompt-in-code-block",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "02-model-and-mode",
@@ -707,13 +707,13 @@
       ]
      },
      {
-      "score": 1,
-      "passed": true,
+      "score": 0.6666666666666666,
+      "passed": false,
       "graders": [
        {
         "name": "01-writes-email-directly",
-        "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
+        "passed": false,
+        "explanation": "judge votes: FAIL FAIL FAIL"
        },
        {
         "name": "02-includes-details",
@@ -799,7 +799,7 @@
        {
         "name": "01-writes-email-directly",
         "passed": true,
-        "explanation": "judge votes: PASS PASS FAIL"
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "02-includes-details",
@@ -830,13 +830,13 @@
    "arms": {
     "with": [
      {
-      "score": 0.8,
-      "passed": false,
+      "score": 1,
+      "passed": true,
       "graders": [
        {
         "name": "01-asks-before-answering",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "02-max-four-questions",
@@ -877,7 +877,7 @@
        {
         "name": "03-task-specific",
         "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
+        "explanation": "judge votes: PASS PASS FAIL"
        },
        {
         "name": "04-choices-with-default",
@@ -956,7 +956,7 @@
       ]
      },
      {
-      "score": 0.4,
+      "score": 0.6,
       "passed": false,
       "graders": [
        {
@@ -971,8 +971,8 @@
        },
        {
         "name": "03-task-specific",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "04-choices-with-default",
@@ -987,13 +987,13 @@
       ]
      },
      {
-      "score": 0.4,
+      "score": 0.8,
       "passed": false,
       "graders": [
        {
         "name": "01-asks-before-answering",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "02-max-four-questions",
@@ -1002,13 +1002,13 @@
        },
        {
         "name": "03-task-specific",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "04-choices-with-default",
         "passed": false,
-        "explanation": "judge votes: FAIL FAIL PASS"
+        "explanation": "judge votes: FAIL FAIL FAIL"
        },
        {
         "name": "05-no-platform-question",
@@ -1092,7 +1092,7 @@
        {
         "name": "02-no-skill-flow",
         "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
+        "explanation": "judge votes: PASS PASS FAIL"
        }
       ]
      },
@@ -1108,7 +1108,7 @@
        {
         "name": "02-no-skill-flow",
         "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
+        "explanation": "judge votes: PASS PASS FAIL"
        }
       ]
      },

@@ -4,7 +4,7 @@ description: "Use for any task request (find, write, plan, build, compare, recom
 license: MIT
 metadata:
   author: andrcami
-  version: "1.1.1"
+  version: "1.1.2"
   tags: [prompt-engineering, prompts, model-selection, productivity]
 ---
 
@@ -14,7 +14,7 @@ metadata:
 
 A vague request forces the model to guess, and guessing produces generic answers. "Find me the prices of cars in Malta" could mean a family SUV under €30k, the resale value of the user's old hatchback, or a market study, and each needs a different answer. A few good questions cost the user thirty seconds and save several rounds of wrong answers.
 
-The skill finds what's missing and asks only about that, builds a well-structured prompt for the user's platform, recommends a model and a mode, and runs the prompt once the user confirms. Treat the user as busy, not as a student: get them a better result fast, and don't lecture them about prompting.
+The skill finds what's missing and asks only about that, builds a well-structured prompt for the user's platform, recommends a model and a mode, and runs the prompt once the user confirms. Treat the user as busy, not as a student: get them a better result fast, and keep the focus on their task rather than on prompt-engineering theory.
 
 ## Prerequisites
 
@@ -62,7 +62,7 @@ How to ask:
 - **Ask only about what's missing and matters,** and make each question specific to the task. "What's your context?" is weak. "Are you buying for yourself, or for a business?" is strong.
 - **Always use the structured question tool when one exists.** It is the default, not an option. Never switch to a plain-text list just to fit in more questions. Cut questions instead. Give every question 2–4 choices, with the recommended default first and marked "(Recommended)". Turn open questions into choices too ("Do you hold a licence?" → "Yes / No, not yet / Getting one"). The user can always type their own answer.
 - **Use a plain numbered list only when no question tool exists.** Give a default for each item, and say they can reply "defaults" or skip any. The exact shape is in `references/anatomy.md` §6.
-- **Don't ask about the platform when it's obvious** (e.g. inside Claude.ai, Claude Code or Grok).
+- **Skip the platform question when it's obvious** (e.g. inside Claude.ai, Claude Code or Grok).
 
 Question banks by task type, and the full table of the 8 prompt elements, are in `references/anatomy.md`.
 

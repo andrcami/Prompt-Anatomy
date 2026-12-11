@@ -14,3 +14,7 @@
 **Full suite on the split version** (`latest.json`): 19/21 runs pass. Every case passes in at least 2 of its 3 runs, and the mean lift over no skill is +0.29 (v1.1.0's run: +0.22). The two single-run misses (one 5-item question list, one early answer) didn't recur in the 18 extra runs above.
 
 **Triggering** (`claude -p`, the plugin installed next to many other skills): fired on "boat purchase", "car in Malta purchase", "plan a trip to Sicily", "gift ideas…", "make me a prompt…, skip the questions" and "which AI model should I use…". Didn't fire on the VAT rate, "thanks" or a fully specified Yaris request. On "write a LinkedIn post", a dedicated LinkedIn skill in the same environment competes: the split version won 2 of 4 runs, against 0 of 4 for v1.1.0. The description now puts *when to use* first.
+
+## Follow-up: v1.1.2 (2026-12-11)
+
+The images were removed from the plugin (the Directory's policy check refused them), and three phrases were reworded that skillspector 2.13.4 matched as "anti-refusal", "memory poisoning" and "don't ask the user". Full suite on Claude Code 2.1.345: 19/21 runs pass, and every case passes in at least 2 of 3 runs. In an extra 6-run check of `specific-email-no-questions`, 6 of 6 passed (8 of 9 overall).

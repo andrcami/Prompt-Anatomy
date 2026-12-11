@@ -16,7 +16,8 @@ ex = lambda i: int((out / "logs" / f"{i}.exit").read_text().strip())
 checks, ok = [], True
 
 for cid, label in [("marketplace", "Marketplace manifest (`claude plugin validate . --strict`)"),
-                   ("plugin", "Plugin, directory profile (`claude plugin validate plugins/prompt-anatomy --strict --profile directory`)"),
+                   ("plugin", "Plugin manifest (`claude plugin validate plugins/prompt-anatomy --strict`)"),
+                   ("directory", "Anthropic Directory rules (`claude plugin validate plugins/prompt-anatomy --profile directory`)"),
                    ("build", "Build (`./scripts/build.sh`)")]:
     passed = ex(cid) == 0
     ok &= passed
