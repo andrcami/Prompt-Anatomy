@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "version": "1.1.2",
+  "commit": "7bd0739946dfc237bb26edc9fece173e3d3b2328",
+  "generated_at": "2026-12-11 04:39 UTC",
+  "checks": {
+    "Marketplace manifest (`claude plugin validate . --strict`)": "\u2705 pass",
+    "Plugin manifest (`claude plugin validate plugins/prompt-anatomy --strict`)": "\u2705 pass",
+    "Anthropic Directory rules (`claude plugin validate plugins/prompt-anatomy --profile directory`)": "\u2705 pass",
+    "Build (`./scripts/build.sh`)": "\u2705 pass",
+    "NVIDIA SkillEvaluator Tier 1: quality **98.8/100 (A)**, 0 critical, 0 high, 0 medium, 2 low": "\u2705 pass",
+    "Live evals (`claude plugin eval`): **19/21 runs** pass with the skill; every case passes in at least 2 of 3 runs: yes; mean lift over no skill +0.19": "\u2705 pass"
+  },
+  "skillevaluator": {
+    "status": "passed",
+    "quality_score": 98.8,
+    "grade": "A",
+    "severity_counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "failed_validators": [],
+    "incomplete_scans": [],
+    "validators": {
+      "Schema & Repository Governance": "passed",
+      "Semantic Version Validation": "passed",
+      "Security Scan": "passed",
+      "PII Scan": "passed",
+      "License Compliance": "passed",
+      "Code Risk Analysis": "passed",
+      "Secrets Detection": "passed",
+      "Code Integrity & Hygiene": "passed",
+      "Dependency Vulnerability Audit": "passed",
+      "Unicode Smuggling Detection": "passed",
+      "QUALITY": "passed",
+      "SCRIPT_LINT": "passed",
+      "Harness Compatibility": "passed"
+    }
+  },
+  "evals": {
+    "cases_passed": 5,
+    "cases_total": 7,
+    "runs_passed": 19,
+    "runs_total": 21,
+    "mean_delta": 0.18888888888888886,
+    "gate": "every case passes in >= 2/3 of its runs",
+    "cost_usd": 3.8305532,
+    "started_at": "2026-12-11T04:35:03.742Z",
+    "claude_version": "2.1.345"
+  }
+}
