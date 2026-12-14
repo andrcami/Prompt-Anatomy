@@ -25,7 +25,9 @@ PATTERNS = {
     # v1.1.4 follow-up refusal (14 Dec 2026): a plugin with code blocks or the word "link" counts as
     # "a plugin with commands", and then no text change is accepted automatically
     "code block": r"^\s*(?:```|~~~)",
-    "link word": r"\blinks?\b",
+    # v1.1.5 refusal (14 Dec 2026): "linked" in platforms.md, so match every word that starts with "link".
+    # The product name LinkedIn was in the same release and was not flagged.
+    "link word": r"\blink(?!edin)\w*",
 }
 root = pathlib.Path(sys.argv[1])
 hits = []
