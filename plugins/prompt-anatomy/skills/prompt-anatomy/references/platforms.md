@@ -2,7 +2,7 @@
 
 Read this when formatting the final prompt for a platform (Step 3) or recommending a model (Step 4).
 
-> **Last reviewed: 2026-11-15.** Model line-ups change every few months. The Claude entries were checked against Anthropic's model overview on that date. The OpenAI and xAI ladders were last researched on that date from public sources (see the notes under each table). The Google names come from general knowledge. All non-Claude names are **examples of a tier**, not guaranteed to be current. Always recommend by tier first ("the top reasoning model"), give the example name, and tell the user to pick the newest model in that tier in their model picker. Never invent a model name.
+> **Last reviewed: 2026-12-14.** Model line-ups change every few months. The Claude entries were checked against Anthropic's models overview on that date (no change since 2026-11-15). The OpenAI, xAI and Google ladders were researched on that date from news coverage, the providers' help and developer pages where they could be read, and third-party model trackers (see the notes under each table). Names backed only by third-party sources are marked *(unverified)*. All non-Claude names are **examples of a tier**, not guaranteed to be current. Always recommend by tier first ("the top reasoning model"), give the example name, and tell the user to pick the newest model in that tier in their model picker. Never invent a model name.
 
 ## Contents
 1. Claude (Anthropic)
@@ -29,7 +29,7 @@ Read this when formatting the final prompt for a platform (Step 3) or recommendi
 
 **Where reusable prompts go:** Project instructions (Claude apps), custom Skills, project instruction files (coding app), or the system prompt (developer platform).
 
-**Models: the ladder** (names verified 2026-11-15). This matches the ladder in SKILL.md Step 4. Pick the **lowest tier that does the job well**:
+**Models: the ladder** (names verified 2026-12-14). This matches the ladder in SKILL.md Step 4. Pick the **lowest tier that does the job well**:
 
 | Tier | Model | Use for |
 |------|-------|---------|
@@ -70,16 +70,16 @@ All four have adaptive thinking and a very large context, and on the API the **e
 
 **Where reusable prompts go:** custom GPT instructions (about 8,000 characters), ChatGPT Custom Instructions (short boxes, about 1,500 characters each), Projects, or the `system`/`developer` message (API).
 
-**Model ladder** (same shape as the Claude ladder; pick the **lowest tier that does the job well**):
+**Model ladder** (same shape as the Claude ladder; pick the **lowest tier that does the job well**). ChatGPT now picks depth with a **thinking level** (Instant, Medium, High, Extra High, Pro) rather than separate model names:
 
 | Tier | What to pick in ChatGPT | In the API | Use for |
 |------|-------------------------|------------|---------|
-| Simple | The fast / "Instant" option | The current **mini** model (or **nano**, API-only, for bulk) | Lookups, summaries, short rewrites, classification, extraction |
-| **Default** | The default model ("Auto") | The current mid-tier "workhorse" model | Everyday writing, comparisons, single research questions (with Search on). **When in doubt, use this.** |
-| Complex | The "Thinking" / reasoning option | The current reasoning flagship | Multi-step work with linked decisions, maths, strategy, complex code |
-| Hardest | "Pro" (paid plans) or **Deep research** | The top flagship at high reasoning effort | The hardest problems, multi-source research reports |
+| Simple | **Instant** | The current cheapest model (**GPT-6 Luna** *(unverified)*) | Lookups, summaries, short rewrites, classification, extraction |
+| **Default** | The default selection (Instant or **Medium**) | The current workhorse (**GPT-6.2 Sol**) | Everyday writing, comparisons, single research questions (with Search on). **When in doubt, use this.** |
+| Complex | **High** or **Extra High** thinking | The current flagship (**GPT-6.3 Astra**) | Multi-step work with linked decisions, maths, strategy, complex code |
+| Hardest | **Pro** (Pro, Business and Enterprise plans) or **Deep research** | The flagship at the highest reasoning effort | The hardest problems, multi-source research reports |
 
-*Names (checked 2026-11-15, partly unverified):* OpenAI's own announcement confirms **GPT-5.4 mini** and **GPT-5.4 nano** (March 2026; nano is API-only). Third-party sites from November 2026 describe a newer **GPT-6** family with four tiers (flagship → workhorse → fast → cheapest), but OpenAI's own pages couldn't be checked from here. Recommend by tier, and name a model only if you're confident it's current. Otherwise tell the user to pick the newest model in that tier in ChatGPT's model picker.
+*Names (checked 2026-12-14):* News coverage confirms **GPT-6.3 Astra** as the new ChatGPT flagship (announced 11 Dec 2026), following **GPT-6.2 Astra** and **GPT-6.2 Sol** (17 Nov 2026; Sol is the cheaper everyday model, close to Astra at about a fifth of the cost). OpenAI's help pages describe the thinking levels above, with Pro on Pro, Business and Enterprise plans, and Free and Go plans on a smaller **Luna** model. Those help pages mix version numbers (5.6, 6 and 6.2), so the exact model behind each level may differ by plan. The roles of **Luna** (cheapest) and **GPT-6.1 Terra** (fast) come from third-party trackers only *(unverified)*. Recommend by tier, and tell the user to pick the newest model in that tier in ChatGPT's model picker.
 
 **Modes to mention:** Search (current facts and prices), Deep research (thorough multi-source reports), file uploads and data analysis (spreadsheets, PDFs), image generation.
 
@@ -98,15 +98,14 @@ All four have adaptive thinking and a very large context, and on the API the **e
 
 | Tier | What to pick in Grok | Use for |
 |------|----------------------|---------|
-| Simple | The "Fast" model, non-reasoning | Quick answers, short rewrites, high volume |
-| **Default** | The default model ("Auto") | Everyday writing, comparisons, single questions. Turn on **X search** for trends and sentiment. **When in doubt, use this.** |
-| Complex | The flagship with **Think** on | Multi-step reasoning, analysis, planning |
-| Hardest | The flagship in "Heavy" mode (top plans) or **DeepSearch / DeeperSearch** | The hardest problems, multi-source research |
-| (Coding) | The "Code" model | Multi-step coding tasks |
+| Simple | The **Fast** option (a fast model such as **Grok 4.3**, or **Grok 4.20** non-reasoning) | Quick answers, short rewrites, high volume |
+| **Default** | The default (**Auto**) | Everyday writing, comparisons, single questions. Turn on **X search** for trends and sentiment. **When in doubt, use this.** |
+| Complex | **Expert** (the flagship, **Grok 4.7**, with reasoning) | Multi-step reasoning, analysis, planning, coding |
+| Hardest | **Heavy** (top plans) or **DeepSearch** | The hardest problems, multi-source research |
 
-*Names (checked 2026-11-15, unverified):* xAI's own posts confirm the **Grok 4.1 Fast** family (with reasoning and non-reasoning variants, Nov 2025). Third-party sources from November 2026 report newer models (Grok 4.3, 4.20 and 4.7) and the retirement of older Grok 4 models, but they disagree on which is the flagship, and xAI's docs couldn't be checked from here. Recommend by tier, and tell the user to pick the newest model in that tier.
+*Names (checked 2026-12-14, unverified):* Third-party summaries of xAI's developer docs (last updated 26 Nov 2026) name **Grok 4.7** (21 Sep 2026) as the flagship, and quote xAI recommending it for everything else, including code, which is why the separate coding row is gone. Grok 4.6 and 4.5 are earlier releases. A **Grok 4.8** was teased for early December but had not shipped by 3 Dec, and **Grok 5** is still unreleased. In the Grok app, the Expert and Heavy modes are reported to run on Grok 4.7. The **Auto** and **Fast** labels, and whether DeepSearch is still offered under that name, are carried over from the last review *(unverified)*. xAI's own pages couldn't be checked from here. Recommend by tier, and tell the user to pick the newest model in that tier.
 
-**Modes to mention:** DeepSearch / DeeperSearch (multi-source research), Think (reasoning), X search (social trends).
+**Modes to mention:** DeepSearch (multi-source research), Expert (reasoning), X search (social trends).
 
 ---
 
@@ -119,13 +118,16 @@ All four have adaptive thinking and a very large context, and on the API the **e
 
 **Where reusable prompts go:** Gems (custom instructions), or system instructions (AI Studio / API).
 
-**Model tiers** (examples as of last review; verify in the picker):
+**Model ladder** (same shape as the Claude ladder; pick the **lowest tier that does the job well**). The Gemini 4 line drops the old Pro / Flash names, and the app's picker now describes each model by what it's for:
 
-| Tier | Example | Use for |
-|------|---------|---------|
-| Top reasoning | Gemini "Pro" (latest version) | Hard reasoning, long documents, coding |
-| Fast | Gemini "Flash" | Everyday tasks |
-| Cheapest | Gemini "Flash-Lite" | High volume |
+| Tier | What to pick in the Gemini app | In the API | Use for |
+|------|--------------------------------|------------|---------|
+| Simple | **Everyday help** (Gemini 4 Hydrogen) | **Gemini 3.8 Flash**, or **Gemini 3.5 Flash-Lite** for bulk | Quick answers, short rewrites, high volume |
+| **Default** | **Auto** | **Gemini 4 Hydrogen** *(unverified)* | Everyday writing, comparisons, single questions. **When in doubt, use this.** |
+| Complex | **Deeper analysis** (Gemini 4 Neon) | **Gemini 4 Neon** | Multi-step analysis, long documents, high-volume coding |
+| Hardest | **Code & complex work** (Gemini 4 Carbon) or **Deep Research** | **Gemini 4 Carbon** | The hardest reasoning and coding, multi-source research |
+
+*Names (checked 2026-12-14):* Tech press confirms the Gemini 4 family: **Carbon** (10 Nov 2026, Google's strongest reasoning model), **Hydrogen** (12 Nov, the everyday model that replaces Flash), and **Neon** (18 Nov, close to Carbon quality at Flash speed, replacing Argon in the app). Google's API docs list **Gemini 3.8 Flash** and **Gemini 3.5 Flash-Lite**. Gemini 4 Argon is deprecated and moves to Carbon from 15 Dec 2026. Gemini 2.5 Pro and 2.5 Flash were retired on 1 Dec 2026, and Gemini 3.1 Pro, the last "Pro", is being phased out. Using Hydrogen as the API default is a guess from its app role *(unverified)*. Recommend by tier, and tell the user to pick the newest model in that tier.
 
 **Modes to mention:** Deep Research, Google Search grounding, file and video upload, Canvas.
 
@@ -158,8 +160,8 @@ Write a compact descriptive prompt, not instructions:
 | Market or competitor research report | Top reasoning | Deep research / Research | Many sources, synthesis |
 | Hard maths, logic, strategy | Top reasoning | Thinking on | Benefits from deliberate reasoning |
 | Complex, multi-step coding | Complex or hardest tier (Claude Opus 5.5 / Fable 5.2) | A coding assistant | Long, multi-step work |
-| Everyday writing, emails, summaries | Default / balanced (Claude Sonnet 5.5, GPT default, Gemini Flash, Grok Fast) | Standard | Fast and good enough |
+| Everyday writing, emails, summaries | Default / balanced (Claude Sonnet 5.5, ChatGPT's default, Gemini 4 Hydrogen, Grok Auto) | Standard | Fast and good enough |
 | Long document or contract review | Top or balanced, with a large context | File upload / Projects | Needs the whole document in view |
-| Bulk classification or extraction (API) | Fastest (Claude Haiku 5.5, mini/nano, Flash-Lite) | Batch | Cheap and fast at scale |
+| Bulk classification or extraction (API) | Fastest (Claude Haiku 5.5, OpenAI's cheapest model, Gemini 3.5 Flash-Lite) | Batch | Cheap and fast at scale |
 | Social trends, X sentiment | Grok | X search | Direct access to X data |
 | Images | The platform's image model | Image generation | Different prompt style (see §6) |
