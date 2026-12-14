@@ -2,7 +2,7 @@
 that aren't Verified (as of Dec 2026): install, download or shell commands, package-manager names,
 $VARIABLES, settings or credentials file names, Claude Code options, hook names, agent files,
 steps that start another AI agent (including handing work to another model or session), coding-agent
-product names, and web addresses. The Directory matches words, so this does too.
+product names, web addresses, the word "link", and code blocks. The Directory matches words, so this does too.
 The link fields `homepage` and `repository` in plugin.json are allowed.
 Usage: directory_text_check.py <plugin-folder>   (exit 1 if anything matches)"""
 import pathlib, re, sys
@@ -21,6 +21,10 @@ PATTERNS = {
     "agent-like step": r"\bdelegat|\bspawn|\brun (?:it |the prompt |a task )?on \[|another (?:session|instance)|a task on a chosen",
     "agent or router product": r"\bclaude code\b|\bcodex\b|\bopenrouter\b",
     "code-like text": r"&#\d+;|window\.[a-z]|\$\{",
+    # v1.1.4 follow-up refusal (14 Dec 2026): a plugin with code blocks or the word "link" counts as
+    # "a plugin with commands", and then no text change is accepted automatically
+    "code block": r"^\s*(?:```|~~~)",
+    "link word": r"\blinks?\b",
 }
 root = pathlib.Path(sys.argv[1])
 hits = []

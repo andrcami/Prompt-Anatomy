@@ -23,7 +23,7 @@ Summary table (the example questions are for the car-prices request):
 | 3 | **Specifics / inputs** | Scope: place, time, budget, quantities, data they have | "New or used? Rough budget?" |
 | 4 | **Role / audience** | Expert lens for the model; who will read the output | "Should this read like advice from a car dealer or a consumer advocate?" |
 | 5 | **Constraints** | Must and must-not rules, sources, tone, length, deadline | "Only trusted sources, or include private classifieds?" |
-| 6 | **Output format** | Table, bullets, email, JSON, code; length | "A comparison table with price, year, mileage and link?" |
+| 6 | **Output format** | Table, bullets, email, JSON, code; length | "A comparison table with price, year, mileage and source?" |
 | 7 | **Examples** | A sample of what good looks like (optional, but powerful) | "Have an example you liked?" |
 | 8 | **Success criteria** | How they'll judge the result; what "done" means | "What would make this answer genuinely useful to you?" |
 
@@ -64,7 +64,7 @@ Add whichever apply when you build the prompt:
 - **Reasoning:** "Think through this step by step before answering." Or, on platforms with a thinking or reasoning mode, recommend turning it on.
 - **Honesty:** "If you're unsure or the data isn't available, say so rather than estimating without saying so."
 - **Clarification:** "If something important is ambiguous, ask me before proceeding." Useful for reusable or system prompts.
-- **Verification:** "Double-check calculations and make sure every listing link is real."
+- **Verification:** "Double-check calculations and make sure every listing is real."
 - **Structure for long inputs:** put documents first, wrapped in tags or delimiters, and the question last.
 
 ---
@@ -79,7 +79,7 @@ Pick the most relevant questions: up to 4 in round 1, and up to 3 follow-ups in 
 - New, used, or both? Budget range?
 - Must-have features or specs; deal-breakers
 - Preferred sources (official retailers, marketplaces, reviews) or ones to avoid
-- Output: specific listings with links, typical price ranges, or a recommendation?
+- Output: specific listings with sources, typical price ranges, or a recommendation?
 - How recent must the data be?
 
 ### Writing (emails, posts, articles, CVs, essays)
@@ -159,38 +159,34 @@ After round 1, re-check the gaps. Ask a second round (up to 3 follow-ups, built 
 ## 5. Prompt skeletons
 
 ### Generic (any platform; adapt the delimiters)
-```
-[Role: one sentence.]
-
-Context:
-[Who I am, why I need this, what I already know.]
-
-Task:
-[The task, in one or two plain sentences.]
-
-Requirements:
-- [Specifics and scope]
-- [Constraints, each with its reason]
-- [Sources / search instructions if current info is needed]
-
-Output format:
-[Skeleton or description: table columns, sections, length]
-
-Success looks like: [one line]
-If anything important is unclear or unavailable, say so.
-```
+> [Role: one sentence.]
+>
+> Context:
+> [Who I am, why I need this, what I already know.]
+>
+> Task:
+> [The task, in one or two plain sentences.]
+>
+> Requirements:
+> - [Specifics and scope]
+> - [Constraints, each with its reason]
+> - [Sources / search instructions if current info is needed]
+>
+> Output format:
+> [Skeleton or description: table columns, sections, length]
+>
+> Success looks like: [one line]
+> If anything important is unclear or unavailable, say so.
 
 ### Reusable system prompt
-```
-# Role and purpose
-# Audience
-# Scope (in / out)
-# How to behave (rules with reasons)
-# Tools and when to use them
-# Output conventions
-# Handling uncertainty, off-topic and sensitive requests
-# Examples
-```
+> # Role and purpose
+> # Audience
+> # Scope (in / out)
+> # How to behave (rules with reasons)
+> # Tools and when to use them
+> # Output conventions
+> # Handling uncertainty, off-topic and sensitive requests
+> # Examples
 
 ---
 
@@ -198,16 +194,14 @@ If anything important is unclear or unavailable, say so.
 
 Use the structured question tool when one exists (SKILL.md Step 2). Without one, use this shape. The same limits apply: at most 4 numbered items in round 1, one topic each, and every item counts, including an "Output" item that only states a default.
 
-```
-To get you a genuinely useful answer, a few quick questions. Reply with numbers/letters, or just say "defaults":
-
-1. **[Element]: [Specific question]?**
-   a) … (default)  b) …  c) …
-2. **[Element]: [Specific question]?**
-   a) … (default)  b) …
-…
-You can skip any of these.
-```
+> To get you a genuinely useful answer, a few quick questions. Reply with numbers/letters, or just say "defaults":
+>
+> 1. **[Element]: [Specific question]?**
+>    a) … (default)  b) …  c) …
+> 2. **[Element]: [Specific question]?**
+>    a) … (default)  b) …
+> …
+> You can skip any of these.
 
 - Put the recommended default first, and mark it.
 - Add a platform question ("Where will you use this prompt?") only when the platform isn't obvious. Inside Claude or Grok it is obvious.

@@ -49,13 +49,11 @@ All four have adaptive thinking and a very large context, and on the API the **e
 **Formatting** (from OpenAI's "Best practices for prompt engineering with the OpenAI API"):
 1. Use the latest, most capable model. Newer models are easier to prompt.
 2. Put instructions at the **beginning**, and separate instructions from context with `###` or `"""`.
-   ```
-   Summarize the text below as a bullet point list of the most important points.
-
-   Text: """
-   {text}
-   """
-   ```
+   > Summarize the text below as a bullet point list of the most important points.
+   >
+   > Text: """
+   > {text}
+   > """
 3. Be specific and detailed about context, outcome, length, format and style.
 4. Show the output format with an example or skeleton (`Company names: <comma_separated_list>`). This also makes output easier to parse.
 5. Start zero-shot. If that doesn't work, go few-shot (a couple of examples). Only then consider fine-tuning (API).
@@ -89,7 +87,7 @@ All four have adaptive thinking and a very large context, and on the API the **e
 
 **Formatting:**
 - Grok follows the same general principles. Use plain, labeled sections (Role / Context / Task / Requirements / Output format) or an acronym framework from `frameworks.md` (A.P.E., R.A.C.E., C.O.A.S.T. and others). These are popular with Grok users, but they aren't Grok-specific.
-- Grok has real-time access to **X (Twitter) posts** and the web. For trends, sentiment or breaking news, say so explicitly: "Search recent X posts and the web from the last 7 days and cite links."
+- Grok has real-time access to **X (Twitter) posts** and the web. For trends, sentiment or breaking news, say so explicitly: "Search recent X posts and the web from the last 7 days and cite your sources."
 - State the tone you want explicitly. Grok's default voice can be casual or witty, so ask for "neutral, professional" if that matters.
 
 **Where reusable prompts go:** Custom Instructions (in the app's preferences), Projects, or the system message (API).
