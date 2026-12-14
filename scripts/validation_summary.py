@@ -18,6 +18,7 @@ checks, ok = [], True
 for cid, label in [("marketplace", "Marketplace manifest (`claude plugin validate . --strict`)"),
                    ("plugin", "Plugin manifest (`claude plugin validate plugins/prompt-anatomy --strict`)"),
                    ("directory", "Anthropic Directory rules (`claude plugin validate plugins/prompt-anatomy --profile directory`)"),
+                   ("textpolicy", "Directory text policy: no commands, settings, agent or web-address words in the plugin folder (`scripts/directory_text_check.py`)"),
                    ("build", "Build (`./scripts/build.sh`)")]:
     passed = ex(cid) == 0
     ok &= passed

@@ -1,0 +1,36 @@
+"""Scans the plugin folder for text that the Anthropic Directory's policy check refuses for accounts
+that aren't Verified (as of Dec 2026): install, download or shell commands, package-manager names,
+$VARIABLES, settings or credentials file names, Claude Code options, hook names, agent files,
+steps that start another AI agent, and web addresses. The Directory matches words, so this does too.
+The link fields `homepage` and `repository` in plugin.json are allowed.
+Usage: directory_text_check.py <plugin-folder>   (exit 1 if anything matches)"""
+import pathlib, re, sys
+
+PATTERNS = {
+    "web address": r"https?://|www\.|\b[a-z0-9-]+\.(?:com|ai|org|io|net|dev)\b",
+    "download/install step": r"\bdownload|\binstall",
+    "shell or package manager": r"\b(?:npm|npx|pip|pipx|uvx|curl|wget|brew|apt-get|bash|sudo)\b",
+    "variable": r"\$[A-Za-z_{]",
+    "settings/credentials": r"\bsettings?\b|credential|api[ _-]?key|\btokens?\b|\.mcp\.json|\.env\b",
+    "Claude Code option or file": r"--[a-z][a-z-]+|allowedTools|CLAUDE\.md|\.claude/",
+    "hook": r"\bhooks?\b|SessionStart|PreToolUse|PostToolUse|UserPromptSubmit",
+    "agent": r"\bagents?\b|subagent|agentic",
+    "code-like text": r"&#\d+;|window\.[a-z]|\$\{",
+}
+root = pathlib.Path(sys.argv[1])
+hits = []
+for f in sorted(root.rglob("*")):
+    if not f.is_file() or f.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif"}:
+        continue
+    rel = f.relative_to(root)
+    for part in rel.parts[:-1]:
+        if re.fullmatch(r"agents?|hooks?|commands?|\.claude", part, re.I):
+            hits.append(f"{rel}: [folder name] '{part}' (reads as an agent, hook or command folder)")
+    for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
+        if rel.as_posix() == ".claude-plugin/plugin.json" and re.search(r'"(homepage|repository)"', line):
+            continue
+        for kind, pat in PATTERNS.items():
+            for m in re.finditer(pat, line, re.I):
+                hits.append(f"{rel}:{n}: [{kind}] '{m.group(0)}'  …{line.strip()[:120]}")
+print("\n".join(hits) if hits else "No Directory-policy words found.")
+sys.exit(1 if hits else 0)

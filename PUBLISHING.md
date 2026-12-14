@@ -5,7 +5,7 @@ How to list this skill in each platform's store or directory. Checked 2026-11-15
 ## Before every release
 
 - [ ] Bump `version` in `plugins/prompt-anatomy/.claude-plugin/plugin.json`. Users who already installed it only get the update if the version changes.
-- [ ] Run the live evals locally: `claude plugin eval plugins/prompt-anatomy --trust-plugin --json eval.json`. All cases should pass. Then save a slimmed copy as `validation/evals/latest.json` (or add an `ANTHROPIC_API_KEY` repo secret, and the release runs the evals in CI).
+- [ ] Run the live evals locally: `./scripts/eval.sh -j 4 --json eval.json`. All cases should pass. Then save a slimmed copy as `validation/evals/latest.json` (or add an `ANTHROPIC_API_KEY` repo secret, and the release runs the evals in CI).
 - [ ] `./scripts/validate.sh validation/local` passes. It runs both `claude plugin validate` checks, the build and NVIDIA SkillEvaluator Tier 1, and needs `pip install skillevaluator==1.0.1`.
 - [ ] Add release notes at `.github/release-notes/v<version>.md`, then start the release: push the tag (`git tag v<version> && git push origin v<version>`), or open **Actions → Release → Run workflow** on `main`, which creates the tag for you. The [Release workflow](.github/workflows/release.yml) validates again, publishes the GitHub Release (zip + validation report), and commits the report to `validation/v<version>/`.
 
@@ -21,6 +21,7 @@ One listing reaches people on claude.ai, in Cowork and in Claude Code (where it 
 
 Notes:
 - **Keep images out of the plugin folder.** The Directory's automated policy check refused v1.1.1 (28 Nov 2026) for "images or fonts that can't be checked", meaning the listing icon and a Codex icon. Since v1.1.2 the plugin folder holds text only, and the icon lives at `docs/icon.png`. The local CLI still warns that there's no icon, and `scripts/validate.sh` lets that one warning through on purpose.
+- **Keep the plugin folder free of command-like text (Directory policy, 11 Dec 2026).** For accounts that aren't Verified, the Directory refused v1.1.2 for "files with commands or web addresses". It matches *words*: install steps; shell, `npm` or `pip` commands; `$VARIABLES`; names of settings or credentials files; Claude Code options; hook names; `CLAUDE.md`; steps that start another AI agent; and web addresses. Since v1.1.3 the plugin folder has none of these (the `homepage` and `repository` link fields in plugin.json are allowed), and the test cases live in `evals/prompt-anatomy/`, outside the plugin. `scripts/validate.sh` checks for these words before every release.
 - **Keep install commands out of the plugin README.** For accounts that aren't Verified, the Directory flags download-and-run commands, so the plugin README links to INSTALL.md instead.
 - Don't rename the plugin (`prompt-anatomy`) after it's published. Change `displayName` instead.
 - Anthropic's own `claude-plugins-official` marketplace doesn't take open submissions.

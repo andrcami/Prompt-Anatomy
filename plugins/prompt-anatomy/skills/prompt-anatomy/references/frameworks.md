@@ -4,7 +4,7 @@ Read this when the user asks for a named framework, or when a task clearly fits 
 
 ## The "GROK Prompt Framework" set (Sarah Morino, Medium, Oct 2025)
 
-These are acronym templates popularised for Grok and other assistants. The article lists 12. The 9 below are the ones in the downloaded copy.
+These are acronym templates popularised for Grok and other assistants. The article lists 12. The 9 below are the ones in the copy reviewed for this skill.
 
 | Framework | Components | Best for | Example |
 |-----------|-----------|----------|---------|

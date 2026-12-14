@@ -44,12 +44,13 @@ plugins/prompt-anatomy/              # The Claude Code / Claude plugin
     references/platforms.md          # Formatting + model ladder/tiers per platform
     references/frameworks.md         # APE, RACE, CO-STAR, RISEN, CRISPE, ...
     references/examples.md           # Before/after examples
-  evals/                             # Test cases (claude plugin eval)
 portable/
   system-prompt.md                   # Paste-in version for custom GPTs, Gems, Grok/Claude Projects
   custom-instructions-short.txt      # Under 1,500 chars, for custom-instruction boxes
 INSTALL.md / PUBLISHING.md           # Install + store submission guides
 docs/                                # before-after.gif, icon.png (kept outside the plugin; see PUBLISHING.md)
+extras/codex/agents/openai.yaml      # Codex metadata, added to the zip only
+evals/prompt-anatomy/                # Test cases, kept outside the plugin (run with scripts/eval.sh)
 scripts/build.sh                     # Builds dist/prompt-anatomy.zip + dist/portable/
 scripts/validate.sh                  # Runs every release check and writes a report
 validation/                          # Validation reports for each release
@@ -75,10 +76,10 @@ Model names change every few months, so pick the newest model in each tier. `ref
 
 ## Testing
 
-Test cases live in `plugins/prompt-anatomy/evals/`. With Claude Code you can run them:
+Test cases live in `evals/prompt-anatomy/`, outside the plugin folder, so the Directory's text checks don't scan their run settings. With Claude Code you can run them (these are real, billed model runs):
 
 ```
-claude plugin eval plugins/prompt-anatomy
+./scripts/eval.sh -j 4 --json eval.json
 ```
 
 ## Privacy

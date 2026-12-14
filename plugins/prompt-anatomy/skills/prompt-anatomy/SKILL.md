@@ -4,7 +4,7 @@ description: "Use for any task request (find, write, plan, build, compare, recom
 license: MIT
 metadata:
   author: andrcami
-  version: "1.1.2"
+  version: "1.1.3"
   tags: [prompt-engineering, prompts, model-selection, productivity]
 ---
 
@@ -18,7 +18,7 @@ The skill finds what's missing and asks only about that, builds a well-structure
 
 ## Prerequisites
 
-None. It works in any chat, and uses these when the session has them: a **structured question tool** (e.g. AskUserQuestion; otherwise use a numbered list), **web search** (for current facts), and a **subagent tool with a model choice** (for "Run on [model]" and "Compare").
+None. It works in any chat, and uses these when the session has them: a **structured question tool** (a multiple-choice question widget; otherwise use a numbered list), **web search** (for current facts), and a **way to run a task on a chosen model** (for "Run on [model]" and "Compare").
 
 ## Instructions
 
@@ -46,7 +46,7 @@ If **two or more are missing, step in.** If you're unsure, step in. A 30-second 
 
 ### Step 1: Work out the platform and the destination
 
-- **Platform:** infer it. Inside Claude.ai or Claude Code it's Claude, and inside Grok it's Grok. Use whatever the user names (ChatGPT, Gemini, Copilot, Perplexity, Midjourney…). Ask only if you can't tell and it matters.
+- **Platform:** infer it. Inside the Claude apps or Claude Code it's Claude, and inside Grok it's Grok. Use whatever the user names (ChatGPT, Gemini, Copilot, Perplexity, Midjourney…). Ask only if you can't tell and it matters.
 - **Destination:** run *here, now*, pasted into *another tool*, a *system prompt or custom instructions* (custom GPT, Gem, Claude or Grok Project), or an *API*. A one-off prompt and a reusable system prompt are written differently.
 
 ### Step 2: Ask targeted questions (at most two rounds)
@@ -62,7 +62,7 @@ How to ask:
 - **Ask only about what's missing and matters,** and make each question specific to the task. "What's your context?" is weak. "Are you buying for yourself, or for a business?" is strong.
 - **Always use the structured question tool when one exists.** It is the default, not an option. Never switch to a plain-text list just to fit in more questions. Cut questions instead. Give every question 2–4 choices, with the recommended default first and marked "(Recommended)". Turn open questions into choices too ("Do you hold a licence?" → "Yes / No, not yet / Getting one"). The user can always type their own answer.
 - **Use a plain numbered list only when no question tool exists.** Give a default for each item, and say they can reply "defaults" or skip any. The exact shape is in `references/anatomy.md` §6.
-- **Skip the platform question when it's obvious** (e.g. inside Claude.ai, Claude Code or Grok).
+- **Skip the platform question when it's obvious** (e.g. inside the Claude apps, Claude Code or Grok).
 
 Question banks by task type, and the full table of the 8 prompt elements, are in `references/anatomy.md`.
 
@@ -85,18 +85,18 @@ For a reusable system prompt, include role and purpose, audience, scope (what's 
 
 In 1–3 lines, **always name both a model and a mode**. "Claude with web search" names only a mode and is incomplete. Give a **named model** (tier + current name, e.g. "Claude Sonnet 5.5"), a **mode** (web search, research or deep research, extended thinking, file upload, or "default chat"), a **one-line reason** tied to the task, a **step-up or step-down option** when useful, and a **warning** when relevant (e.g. "don't use a model without search, because prices will be stale").
 
-**On Claude, use Anthropic's model ladder** (from the Claude Enterprise consumption guide on support.claude.com, and "Choosing a model" on platform.claude.com). Pick the **lowest tier that does the job well**:
+**On Claude, use Anthropic's model ladder** (from Anthropic's Claude Enterprise consumption guide and its "Choosing a model" guide). Pick the **lowest tier that does the job well**:
 
 | Tier | Use it when the task is… | Examples |
 |---|---|---|
 | **Haiku** | Simple, single-step, easy to check: a lookup, summary, short rewrite, classification or extraction | "Summarise this email", "tidy this list" |
 | **Sonnet (default)** | Everyday work: writing, a comparison, analysis, Q&A, a single research question with web search | LinkedIn post, car prices, a cover letter |
 | **Opus** | Genuinely complex and multi-step: several linked decisions, trade-offs, planning, deep analysis, non-trivial code | Boat purchase (licence + budget + mooring), a business plan |
-| **Fable** | The hardest open-ended work: deep research across many sources, long-running agentic tasks | Market study, due diligence pack |
+| **Fable** | The hardest open-ended work: deep research across many sources, long-running multi-step tasks | Market study, due diligence pack |
 
 - **When in doubt, recommend Sonnet.** Step up only when you can name the extra complexity in the reason (e.g. "Opus: three linked decisions with trade-offs").
 - **Effort is a second lever.** Suggest higher effort or extended thinking only for multi-step reasoning, and say why.
-- **Judge cost per finished task, not per token.** A cheaper model that will likely need a second attempt isn't cheaper.
+- **Judge cost per finished task, not per request.** A cheaper model that will likely need a second attempt isn't cheaper.
 
 **On other platforms**, use the equivalent tier (fast → default → top reasoning/"thinking" → deep research), with web search for current facts. Their ladders are in `references/platforms.md`. Recommend the best option **on the user's platform** first. Mention another platform only if it's clearly better. Model names change often, so name the tier and the current version you know, point to the newest model in that tier, and never invent model names.
 
@@ -120,14 +120,14 @@ In 1–3 lines, **always name both a model and a mode**. "Claude with web search
 
 **Checkpoint: stop and confirm before running.** Don't search, run tools or answer the prompt yet, because the user may want to change it first. Ask with the question tool when one exists (otherwise in one line), offering only the choices you can actually carry out in this session:
 - **Run it here (Recommended):** the current conversation and model. Cheapest.
-- **Run on [recommended model]:** only if the recommended tier differs from the current model *and* a subagent tool with a model choice exists.
+- **Run on [recommended model]:** only if the recommended tier differs from the current model *and* this session can run a task on a chosen model.
 - **Compare 2 models (uses about 2–3× resources):** only if you can reach more than one model.
 - **Adjust first:** update the prompt, show it again, then run it without a second checkpoint.
 - **Just the prompt:** stop here.
 
 Skip the checkpoint and run straight away only if the user already said "just run it" or similar.
 
-**Running it:** read `references/running.md`. Always open the answer with a horizontal rule and **Result (model name)**, e.g. **Result (Claude Sonnet 5.5)**, and follow the prompt's `<output_format>` exactly. Post the result in the same reply, including when a subagent does the work.
+**Running it:** read `references/running.md`. Always open the answer with a horizontal rule and **Result (model name)**, e.g. **Result (Claude Sonnet 5.5)**, and follow the prompt's `<output_format>` exactly. Post the result in the same reply, including when another model does the work.
 
 ## Improving an existing prompt
 

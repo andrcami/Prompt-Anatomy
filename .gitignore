@@ -1,4 +1,4 @@
 dist/
 *-workspace/
 .DS_Store
-plugins/*/evals/results/
+evals/*/results/

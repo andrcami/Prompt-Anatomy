@@ -13,7 +13,7 @@ OUT="${1:-validation/latest}"
 CLAUDE_BIN="${CLAUDE_BIN:-claude}"
 SE_BIN="${SKILLEVALUATOR_BIN:-skillevaluator}"
 SKILL=plugins/prompt-anatomy/skills/prompt-anatomy
-rm -rf "$OUT" && mkdir -p "$OUT/logs"
+rm -rf "$OUT" && mkdir -p "$OUT/logs" && OUT_ABS="$(cd "$OUT" && pwd)"
 
 run() {  # run <id> <command...>: log output, record exit code
   local id=$1; shift
@@ -26,12 +26,13 @@ run plugin      "$CLAUDE_BIN" plugin validate plugins/prompt-anatomy --strict
 # missing-icon warning, because the plugin deliberately ships no images: the Directory's live policy check
 # refused images it can't check (see PUBLISHING.md).
 run directory   "$CLAUDE_BIN" plugin validate plugins/prompt-anatomy --profile directory
+run textpolicy  python3 scripts/directory_text_check.py plugins/prompt-anatomy
 run build       ./scripts/build.sh
 run skillevaluator "$SE_BIN" tier1 "$SKILL" --no-llm -r json,markdown -o "$OUT/skillevaluator"
 
 # Optional: live evals (real model runs, billed). Set RUN_EVALS=1; needs Claude credentials.
 if [ "${RUN_EVALS:-0}" = "1" ]; then
-  run evals "$CLAUDE_BIN" plugin eval plugins/prompt-anatomy --trust-plugin -j "${EVAL_CONCURRENCY:-4}" --json "$OUT/evals.json"
+  run evals ./scripts/eval.sh -j "${EVAL_CONCURRENCY:-4}" --json "$OUT_ABS/evals.json"
 elif [ -n "${EVALS_JSON:-}" ] && [ -f "$EVALS_JSON" ]; then
   cp "$EVALS_JSON" "$OUT/evals.json"   # reuse a recent local eval run
 fi

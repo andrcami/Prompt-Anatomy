@@ -12,4 +12,4 @@ Read this when the skill's behaviour looks wrong, or when the user reports a pro
 | The result didn't match the agreed table or sections | It drifted from `<output_format>` | Follow it exactly, and note any deliberate deviation (`references/running.md`) |
 | It recommended a model from another platform | The platform wasn't taken into account | Recommend the best option on the user's platform first (Step 4) |
 | It asked a third round of questions | The round limit was ignored | Stop after 2 rounds and 7 questions; turn the rest into listed assumptions (Step 2) |
-| A subagent's answer arrived in a later message | The turn ended while the subagent was still working | Wait for it, and post the result in the same reply (`references/running.md`) |
+| The other model's answer arrived in a later message | The turn ended while the other model was still working | Wait for it, and post the result in the same reply (`references/running.md`) |

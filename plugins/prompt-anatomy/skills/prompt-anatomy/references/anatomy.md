@@ -63,7 +63,7 @@ Add whichever apply when you build the prompt:
 - **Current information:** "Search the web for current [prices/listings/news]. Include the source and the date for each data point. Flag anything you couldn't verify."
 - **Reasoning:** "Think through this step by step before answering." Or, on platforms with a thinking or reasoning mode, recommend turning it on.
 - **Honesty:** "If you're unsure or the data isn't available, say so rather than estimating without saying so."
-- **Clarification:** "If something important is ambiguous, ask me before proceeding." Useful for reusable or agent prompts.
+- **Clarification:** "If something important is ambiguous, ask me before proceeding." Useful for reusable or system prompts.
 - **Verification:** "Double-check calculations and make sure every listing link is real."
 - **Structure for long inputs:** put documents first, wrapped in tags or delimiters, and the question last.
 
@@ -105,7 +105,7 @@ Pick the most relevant questions: up to 4 in round 1, and up to 3 follow-ups in 
 - Output: a chart, a summary, a formula, a cleaned file?
 
 ### Image and video generation
-- Subject and action; setting
+- Subject and action; scene or location
 - Style (photo, illustration, 3D, a named art movement), mood, colour palette
 - Composition and camera (close-up, wide, angle), lighting
 - Aspect ratio and resolution; text in the image?
@@ -130,7 +130,7 @@ Pick the most relevant questions: up to 4 in round 1, and up to 3 follow-ups in 
 - Preferences and restrictions (diet, mobility, fitness level, interests)
 - Output: a day-by-day itinerary, a checklist, a schedule table?
 
-### System prompts, custom GPTs, Gems, Claude Projects and agents
+### System prompts, custom GPTs, Gems and Claude Projects
 - What the assistant is for, and who uses it
 - Its scope: what it should and shouldn't handle
 - Personality and tone

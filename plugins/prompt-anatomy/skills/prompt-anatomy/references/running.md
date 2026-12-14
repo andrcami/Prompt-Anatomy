@@ -16,7 +16,7 @@ Read this once the user has answered the checkpoint (SKILL.md Step 5) and picked
 
 - **Label the result.** Open the answer with a horizontal rule and a **Result** heading that names the model it ran on, e.g. **Result (Claude Sonnet 5.5)**. That keeps the prompt kit and the answer clearly separate.
 - **Follow the prompt's `<output_format>` exactly**: the same table columns, sections and order. The user agreed to that format at the checkpoint. If you deliberately deviate, for example because a column has no data, say so in one line.
-- **Answer in the same reply.** When a subagent or another tool does the work, wait for it and post the result in the same reply. Don't say "I'll post it when it finishes" and end your turn, because the user would have to prompt you again to see the answer.
+- **Answer in the same reply.** When another model or tool does the work, wait for it and post the result in the same reply. Don't say "I'll post it when it finishes" and end your turn, because the user would have to prompt you again to see the answer.
 - **Missing tools.** If the task needs a tool you don't have (for example web search for current prices), say so plainly, and say where to paste the prompt instead (an assistant with web search). Don't present guesses as current facts.
 
 ## 2. Run it here (the default; cheapest)
@@ -25,11 +25,11 @@ Answer the refined prompt yourself, fully, as if the user had sent it. Use the t
 
 ## 3. Run on [recommended model]
 
-Offer this only when the recommended tier differs from the current model **and** a subagent tool that accepts a model choice exists (e.g. the Agent tool's `model` parameter: `haiku`, `sonnet`, `opus`, `fable`).
+Offer this only when the recommended tier differs from the current model **and** this session can run a task on a chosen model (some tools let you pick Haiku, Sonnet, Opus or Fable for a delegated task).
 
-1. Start the subagent on that tier.
-2. Pass it the **full refined prompt** plus one line: "Answer this fully; use web search if the prompt asks for current facts; end with sources." The subagent starts cold, so the prompt must be self-contained.
-3. The user never sees the subagent's report, so relay its full answer yourself, under **Result (model name)**.
+1. Run the task on that tier.
+2. Pass it the **full refined prompt** plus one line: "Answer this fully; use web search if the prompt asks for current facts; end with sources." That run starts with no memory of this conversation, so the prompt must be self-contained.
+3. The user may not see that run directly, so relay its full answer yourself, under **Result (model name)**.
 
 ## 4. Compare 2 models (uses about 2–3× resources)
 

@@ -15,7 +15,7 @@ Read this when formatting the final prompt for a platform (Step 3) or recommendi
 
 ---
 
-## 1. Claude (Anthropic): claude.ai, Claude apps, Claude Code, Claude API
+## 1. Claude (Anthropic): the Claude apps, Claude Code, Claude API
 
 **Formatting** (from Anthropic's prompting best practices):
 - Be clear and direct. Treat Claude as a brilliant new employee who lacks context. Test: would a colleague with minimal context understand the prompt?
@@ -27,7 +27,7 @@ Read this when formatting the final prompt for a platform (Step 3) or recommendi
 - If you want Claude to go beyond the literal request, ask for it explicitly ("include as many relevant features as possible").
 - Use numbered steps when the order or completeness of steps matters.
 
-**Where reusable prompts go:** Project instructions (claude.ai), custom Skills, `CLAUDE.md` (Claude Code), or the `system` parameter (API).
+**Where reusable prompts go:** Project instructions (Claude apps), custom Skills, project instruction files (Claude Code), or the system prompt (API).
 
 **Models: the ladder** (names verified 2026-11-15). This matches the ladder in SKILL.md Step 4. Pick the **lowest tier that does the job well**:
 
@@ -36,11 +36,11 @@ Read this when formatting the final prompt for a platform (Step 3) or recommendi
 | Simple | **Claude Haiku 5.5** | Simple, single-step, easy-to-check work: lookups, summaries, short rewrites, classification, extraction |
 | **Default** | **Claude Sonnet 5.5** | Everyday work: writing, comparisons, analysis, Q&A, a single research question with web search. **When in doubt, Sonnet.** |
 | Complex | **Claude Opus 5.5** | Genuinely complex, multi-step work with linked decisions and trade-offs, planning, deep analysis, non-trivial code |
-| Hardest | **Claude Fable 5.2** | The hardest open-ended work: deep multi-source research, long-running agentic tasks |
+| Hardest | **Claude Fable 5.2** | The hardest open-ended work: deep multi-source research, long-running multi-step tasks |
 
-*Where the default comes from:* Anthropic's API docs ("Models overview" on platform.claude.com) suggest starting with Opus 5.5 for most API workloads. The Claude Enterprise consumption guide on support.claude.com says "when in doubt, Sonnet" for chat use. This skill is mostly used in chat, so it follows the consumption guide: default to Sonnet, and step up only when you can name the extra complexity. Judge cost per finished task, not per token.
+*Where the default comes from:* Anthropic's developer docs ("Models overview") suggest starting with Opus 5.5 for most API workloads. Anthropic's Claude Enterprise consumption guide says "when in doubt, Sonnet" for chat use. This skill is mostly used in chat, so it follows the consumption guide: default to Sonnet, and step up only when you can name the extra complexity. Judge cost per finished task, not per request.
 
-All four have adaptive thinking and a 1M-token context. On the API, the **effort** setting trades depth for speed. **Modes to mention:** web search (for current facts and prices), Research (for multi-source reports), file upload or Projects (for long documents).
+All four have adaptive thinking and a very large context, and on the API the **effort** level trades depth for speed. **Modes to mention:** web search (for current facts and prices), Research (for multi-source reports), file upload or Projects (for long documents).
 
 ---
 
@@ -85,14 +85,14 @@ All four have adaptive thinking and a 1M-token context. On the API, the **effort
 
 ---
 
-## 3. Grok (xAI): grok.com, the X app, xAI API
+## 3. Grok (xAI): the X app, xAI API
 
 **Formatting:**
 - Grok follows the same general principles. Use plain, labeled sections (Role / Context / Task / Requirements / Output format) or an acronym framework from `frameworks.md` (A.P.E., R.A.C.E., C.O.A.S.T. and others). These are popular with Grok users, but they aren't Grok-specific.
 - Grok has real-time access to **X (Twitter) posts** and the web. For trends, sentiment or breaking news, say so explicitly: "Search recent X posts and the web from the last 7 days and cite links."
 - State the tone you want explicitly. Grok's default voice can be casual or witty, so ask for "neutral, professional" if that matters.
 
-**Where reusable prompts go:** Custom Instructions (in settings), Projects, or the system message (API).
+**Where reusable prompts go:** Custom Instructions (in the app's preferences), Projects, or the system message (API).
 
 **Model ladder** (same shape as the Claude ladder; pick the **lowest tier that does the job well**):
 
@@ -102,7 +102,7 @@ All four have adaptive thinking and a 1M-token context. On the API, the **effort
 | **Default** | The default model ("Auto") | Everyday writing, comparisons, single questions. Turn on **X search** for trends and sentiment. **When in doubt, use this.** |
 | Complex | The flagship with **Think** on | Multi-step reasoning, analysis, planning |
 | Hardest | The flagship in "Heavy" mode (top plans) or **DeepSearch / DeeperSearch** | The hardest problems, multi-source research |
-| (Coding) | The "Code" model | Agentic coding |
+| (Coding) | The "Code" model | Multi-step coding tasks |
 
 *Names (checked 2026-11-15, unverified):* xAI's own posts confirm the **Grok 4.1 Fast** family (with reasoning and non-reasoning variants, Nov 2025). Third-party sources from November 2026 report newer models (Grok 4.3, 4.20 and 4.7) and the retirement of older Grok 4 models, but they disagree on which is the flagship, and xAI's docs couldn't be checked from here. Recommend by tier, and tell the user to pick the newest model in that tier.
 
@@ -134,7 +134,7 @@ All four have adaptive thinking and a 1M-token context. On the API, the **effort
 ## 5. Other assistants
 
 - **Microsoft Copilot:** web-grounded by default. Good for Microsoft 365 documents. Use clear task and format sections.
-- **Perplexity:** search-first. Ideal for current facts and prices. Ask for sources, a date range and region. Choose the model in settings, and use "Research" mode for depth.
+- **Perplexity:** search-first. Ideal for current facts and prices. Ask for sources, a date range and region. Choose the model in the app's preferences, and use "Research" mode for depth.
 - **Meta AI, Mistral (Le Chat), DeepSeek, local models (Llama, Qwen and others):** use the generic skeleton from `anatomy.md` with plain-text headings. Smaller or local models need **more explicit structure and examples**, and they can't browse unless a tool is connected. Tell the user they'll need to supply current data.
 
 ---
@@ -142,10 +142,10 @@ All four have adaptive thinking and a 1M-token context. On the API, the **effort
 ## 6. Image generators (Midjourney, DALL·E / GPT image, Imagen, Grok Imagine, Stable Diffusion, Firefly)
 
 Write a compact descriptive prompt, not instructions:
-`[subject + action], [setting], [style/medium], [mood], [lighting], [composition/camera], [colour palette], [details]` plus the aspect ratio (Midjourney: `--ar 16:9`; elsewhere, state it).
+`[subject + action], [scene], [style/medium], [mood], [lighting], [composition/camera], [colour palette], [details]` plus the aspect ratio (e.g. 16:9; Midjourney has its own aspect-ratio parameter, and elsewhere you state it in words).
 - Put the most important element first.
 - Use concrete visual nouns and adjectives. Avoid abstract goals ("make it engaging").
-- Use negative prompts only where supported (`--no text` in Midjourney; a "negative prompt" field in Stable Diffusion).
+- Use negative prompts only where supported (Midjourney's "no" parameter; a "negative prompt" field in Stable Diffusion).
 - For text in the image, quote it exactly and keep it short.
 
 ---
@@ -157,7 +157,7 @@ Write a compact descriptive prompt, not instructions:
 | Current prices, listings, news | Default / balanced (Claude Sonnet 5.5) | **Web search on** (or Deep research for a full report) | Model memory is out of date; it needs live data |
 | Market or competitor research report | Top reasoning | Deep research / Research | Many sources, synthesis |
 | Hard maths, logic, strategy | Top reasoning | Thinking on | Benefits from deliberate reasoning |
-| Complex coding / agentic coding | Complex or hardest tier (Claude Opus 5.5 / Fable 5.2) | Coding agent (Claude Code, Codex and others) | Long, multi-step work |
+| Complex, multi-step coding | Complex or hardest tier (Claude Opus 5.5 / Fable 5.2) | A coding assistant (Claude Code, Codex and others) | Long, multi-step work |
 | Everyday writing, emails, summaries | Default / balanced (Claude Sonnet 5.5, GPT default, Gemini Flash, Grok Fast) | Standard | Fast and good enough |
 | Long document or contract review | Top or balanced, with a large context | File upload / Projects | Needs the whole document in view |
 | Bulk classification or extraction (API) | Fastest (Claude Haiku 5.5, mini/nano, Flash-Lite) | Batch | Cheap and fast at scale |

@@ -13,10 +13,10 @@ Prompt Anatomy is a skill: a set of written instructions that tells an AI assist
 - If you run the refined prompt with your assistant's **built-in web search** turned on, the search is done by the assistant itself (for example Claude's web search), under that provider's own privacy policy, not by this plugin.
 
 ## Retention
-- **None.** The plugin retains nothing. Your conversations are kept, or not, according to your AI provider's settings and policy (for Claude, see [Anthropic's Privacy Policy](https://www.anthropic.com/legal/privacy)).
+- **None.** The plugin retains nothing. Your conversations are kept, or not, according to your AI provider's own choices and policy (for Claude, see Anthropic's Privacy Policy).
 
 ## Children
 Prompt Anatomy is a general-purpose productivity tool, and it isn't intended for users under 18.
 
 ## Contact
-For questions about this policy, open an issue at [github.com/andrcami/prompt-anatomy/issues](https://github.com/andrcami/prompt-anatomy/issues).
+For questions about this policy, open an issue in the project's repository, andrcami/prompt-anatomy, on GitHub.

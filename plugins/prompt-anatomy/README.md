@@ -24,9 +24,9 @@ It also reviews and rewrites prompts you already have.
 
 More examples are in [`skills/prompt-anatomy/references/examples.md`](skills/prompt-anatomy/references/examples.md).
 
-## Install
+## Where it works
 
-Prompt Anatomy installs in Claude Code, in the Claude apps (web, desktop and mobile), and in Grok. A copy-paste version is available for ChatGPT and Gemini. For the steps on each platform, follow the [install guide](https://github.com/andrcami/prompt-anatomy/blob/main/INSTALL.md) in the project repository.
+Prompt Anatomy works in Claude Code, in the Claude apps (web, desktop and mobile), and in Grok. A copy-paste version is available for ChatGPT and Gemini. Setup guidance for each platform is in the project repository.
 
 ## Where the model advice comes from
 
@@ -37,9 +37,9 @@ On Claude, the skill uses a model ladder based on Anthropic's own guidance:
 | Haiku | Simple, single-step, easy-to-check work |
 | **Sonnet (default)** | Everyday writing, comparisons, single research questions |
 | Opus | Multi-step work with linked decisions and trade-offs |
-| Fable | The hardest research and long-running agentic work |
+| Fable | The hardest research and long-running multi-step work |
 
-Sources: the Claude Enterprise consumption guide (support.claude.com: *"when in doubt, Sonnet"*) and "Choosing a model" / "Models overview" (platform.claude.com). The API docs suggest starting with Opus for most API workloads. This skill is mostly used in chat, so it follows the consumption guide and defaults to Sonnet.
+Sources: Anthropic's Claude Enterprise consumption guide (*"when in doubt, Sonnet"*) and its "Choosing a model" and "Models overview" guides. The developer docs suggest starting with Opus for most API workloads. This skill is mostly used in chat, so it follows the consumption guide and defaults to Sonnet.
 
 Other platforms get generic tiers (top reasoning / default / fast). **Model names change often.** The skill names the tier and the current model it knows, and you should pick the newest model in that tier in your model picker.
 
@@ -48,11 +48,9 @@ Other platforms get generic tiers (top reasoning / default / fast). **Model name
 | Feature | Claude | Other platforms (Grok, ChatGPT, Codex, Gemini) |
 |---------|--------|-----------------------------------------------|
 | Question widget | Uses the built-in question tool | Falls back to a numbered list with defaults |
-| "Run on [model]" | Runs on another Claude tier through a subagent, where the session supports it | Not offered. "Run it here" or "Just the prompt" instead |
+| "Run on [model]" | Runs on another Claude tier, where the session can choose the model for a task | Not offered. "Run it here" or "Just the prompt" instead |
 | Compare 2 models | Where more than one model is reachable | Only through a connected API tool |
 | Memory-aware questions | Skips what Claude already knows about you | Depends on the platform's memory |
-
-The skill folder also includes `agents/openai.yaml`, so it shows up with its name and description in OpenAI's Codex app. Claude ignores that file.
 
 Running prompts on OpenAI, Grok or Gemini models happens only through a connected API tool, never through a browser unless you ask.
 
