@@ -15,7 +15,7 @@ Read this when formatting the final prompt for a platform (Step 3) or recommendi
 
 ---
 
-## 1. Claude (Anthropic): the Claude apps, Claude Code, Claude API
+## 1. Claude (Anthropic): the Claude apps, the coding app, the developer platform
 
 **Formatting** (from Anthropic's prompting best practices):
 - Be clear and direct. Treat Claude as a brilliant new employee who lacks context. Test: would a colleague with minimal context understand the prompt?
@@ -27,7 +27,7 @@ Read this when formatting the final prompt for a platform (Step 3) or recommendi
 - If you want Claude to go beyond the literal request, ask for it explicitly ("include as many relevant features as possible").
 - Use numbered steps when the order or completeness of steps matters.
 
-**Where reusable prompts go:** Project instructions (Claude apps), custom Skills, project instruction files (Claude Code), or the system prompt (API).
+**Where reusable prompts go:** Project instructions (Claude apps), custom Skills, project instruction files (coding app), or the system prompt (developer platform).
 
 **Models: the ladder** (names verified 2026-11-15). This matches the ladder in SKILL.md Step 4. Pick the **lowest tier that does the job well**:
 
@@ -64,7 +64,7 @@ All four have adaptive thinking and a very large context, and on the API the **e
 8. For code, use leading words to nudge the pattern: end the prompt with `import` for Python or `SELECT` for SQL.
 9. API: the "Generate Anything" feature can draft a prompt from a description.
 
-**Parameters (API):** `temperature` near 0 for factual work, extraction and Q&A, and higher for creative work. `max_completion_tokens` is a hard cut-off, not a length control. `stop` sequences end generation.
+**Parameters (API):** `temperature` near 0 for factual work, extraction and Q&A, and higher for creative work. The maximum output length is a hard cut-off, not a length control. `stop` sequences end generation.
 
 **Reasoning vs. GPT models:** reasoning ("thinking") models do their own step-by-step reasoning. Keep their prompts direct and goal-focused, and skip "think step by step". Standard GPT models benefit from more explicit structure and steps.
 
@@ -157,7 +157,7 @@ Write a compact descriptive prompt, not instructions:
 | Current prices, listings, news | Default / balanced (Claude Sonnet 5.5) | **Web search on** (or Deep research for a full report) | Model memory is out of date; it needs live data |
 | Market or competitor research report | Top reasoning | Deep research / Research | Many sources, synthesis |
 | Hard maths, logic, strategy | Top reasoning | Thinking on | Benefits from deliberate reasoning |
-| Complex, multi-step coding | Complex or hardest tier (Claude Opus 5.5 / Fable 5.2) | A coding assistant (Claude Code, Codex and others) | Long, multi-step work |
+| Complex, multi-step coding | Complex or hardest tier (Claude Opus 5.5 / Fable 5.2) | A coding assistant | Long, multi-step work |
 | Everyday writing, emails, summaries | Default / balanced (Claude Sonnet 5.5, GPT default, Gemini Flash, Grok Fast) | Standard | Fast and good enough |
 | Long document or contract review | Top or balanced, with a large context | File upload / Projects | Needs the whole document in view |
 | Bulk classification or extraction (API) | Fastest (Claude Haiku 5.5, mini/nano, Flash-Lite) | Batch | Cheap and fast at scale |

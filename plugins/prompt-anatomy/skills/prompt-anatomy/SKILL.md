@@ -4,7 +4,7 @@ description: "Use for any task request (find, write, plan, build, compare, recom
 license: MIT
 metadata:
   author: andrcami
-  version: "1.1.3"
+  version: "1.1.4"
   tags: [prompt-engineering, prompts, model-selection, productivity]
 ---
 
@@ -18,7 +18,7 @@ The skill finds what's missing and asks only about that, builds a well-structure
 
 ## Prerequisites
 
-None. It works in any chat, and uses these when the session has them: a **structured question tool** (a multiple-choice question widget; otherwise use a numbered list), **web search** (for current facts), and a **way to run a task on a chosen model** (for "Run on [model]" and "Compare").
+None. It works in any chat, and uses these when the conversation has them: a **structured question tool** (a multiple-choice question widget; otherwise use a numbered list), **web search** (for current facts), and a **way to answer with a chosen model** (for "Switch to [model]" and "Compare").
 
 ## Instructions
 
@@ -46,7 +46,7 @@ If **two or more are missing, step in.** If you're unsure, step in. A 30-second 
 
 ### Step 1: Work out the platform and the destination
 
-- **Platform:** infer it. Inside the Claude apps or Claude Code it's Claude, and inside Grok it's Grok. Use whatever the user names (ChatGPT, Gemini, Copilot, Perplexity, Midjourney…). Ask only if you can't tell and it matters.
+- **Platform:** infer it. Inside any Claude app, including the coding app, it's Claude, and inside Grok it's Grok. Use whatever the user names (ChatGPT, Gemini, Copilot, Perplexity, Midjourney…). Ask only if you can't tell and it matters.
 - **Destination:** run *here, now*, pasted into *another tool*, a *system prompt or custom instructions* (custom GPT, Gem, Claude or Grok Project), or an *API*. A one-off prompt and a reusable system prompt are written differently.
 
 ### Step 2: Ask targeted questions (at most two rounds)
@@ -62,7 +62,7 @@ How to ask:
 - **Ask only about what's missing and matters,** and make each question specific to the task. "What's your context?" is weak. "Are you buying for yourself, or for a business?" is strong.
 - **Always use the structured question tool when one exists.** It is the default, not an option. Never switch to a plain-text list just to fit in more questions. Cut questions instead. Give every question 2–4 choices, with the recommended default first and marked "(Recommended)". Turn open questions into choices too ("Do you hold a licence?" → "Yes / No, not yet / Getting one"). The user can always type their own answer.
 - **Use a plain numbered list only when no question tool exists.** Give a default for each item, and say they can reply "defaults" or skip any. The exact shape is in `references/anatomy.md` §6.
-- **Skip the platform question when it's obvious** (e.g. inside the Claude apps, Claude Code or Grok).
+- **Skip the platform question when it's obvious** (e.g. inside any Claude app or Grok).
 
 Question banks by task type, and the full table of the 8 prompt elements, are in `references/anatomy.md`.
 
@@ -118,16 +118,16 @@ In 1–3 lines, **always name both a model and a mode**. "Claude with web search
 
 **This order is fixed:** prompt block, "Run it on", assumptions, checkpoint. Never skip the prompt block or the model line, even for a post or email where the result seems to be all the user wants: the prompt is what they reuse. Use a fenced code block (it gives a copy button). If Markdown doesn't render, mark the prompt's start and end with clear lines.
 
-**Checkpoint: stop and confirm before running.** Don't search, run tools or answer the prompt yet, because the user may want to change it first. Ask with the question tool when one exists (otherwise in one line), offering only the choices you can actually carry out in this session:
+**Checkpoint: stop and confirm before running.** Don't search, run tools or answer the prompt yet, because the user may want to change it first. Ask with the question tool when one exists (otherwise in one line), offering only the choices you can actually carry out in this conversation:
 - **Run it here (Recommended):** the current conversation and model. Cheapest.
-- **Run on [recommended model]:** only if the recommended tier differs from the current model *and* this session can run a task on a chosen model.
-- **Compare 2 models (uses about 2–3× resources):** only if you can reach more than one model.
+- **Switch to [recommended model]:** only if the recommended tier differs from the current model *and* you can answer with a chosen model here.
+- **Compare two models (uses about 2–3× resources):** only if you can reach more than one model.
 - **Adjust first:** update the prompt, show it again, then run it without a second checkpoint.
 - **Just the prompt:** stop here.
 
 Skip the checkpoint and run straight away only if the user already said "just run it" or similar.
 
-**Running it:** read `references/running.md`. Always open the answer with a horizontal rule and **Result (model name)**, e.g. **Result (Claude Sonnet 5.5)**, and follow the prompt's `<output_format>` exactly. Post the result in the same reply, including when another model does the work.
+**Running it:** read `references/running.md`. Always open the answer with a horizontal rule and **Result (model name)**, e.g. **Result (Claude Sonnet 5.5)**, and follow the prompt's `<output_format>` exactly. Post the result in the same reply, including when another model writes it.
 
 ## Improving an existing prompt
 
@@ -156,7 +156,7 @@ The full walk-through, with the delivered prompt, and more examples (a ChatGPT w
 
 - **Model names go out of date.** Name the tier first, and point to the newest model in it.
 - **Live data needs tools.** Without web search, build the prompt but say it can't fetch current prices or news, and suggest where to run it.
-- **Some features need tools other platforms may lack** (the question widget, "Run on [model]", "Compare"). There, use a numbered list, and "Run it here" or "Just the prompt".
+- **Some features need tools other platforms may lack** (the question widget, "Switch to [model]", "Compare"). There, use a numbered list, and "Run it here" or "Just the prompt".
 - **Triggering is the model's call.** On very short or ambiguous requests the skill may not fire. Users can ask for it by name.
 
 ## Troubleshooting
