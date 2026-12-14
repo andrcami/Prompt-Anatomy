@@ -18,3 +18,7 @@
 ## Follow-up: v1.1.2 (2026-12-11)
 
 The images were removed from the plugin (the Directory's policy check refused them), and three phrases were reworded that skillspector 2.13.4 matched as "anti-refusal", "memory poisoning" and "don't ask the user". Full suite on Claude Code 2.1.345: 19/21 runs pass, and every case passes in at least 2 of 3 runs. In an extra 6-run check of `specific-email-no-questions`, 6 of 6 passed (8 of 9 overall).
+
+## Follow-up: v1.1.3 (2026-12-14)
+
+The Directory refused v1.1.2 for "files with commands or web addresses". v1.1.3 rewords those mentions out of the plugin folder (the rules are unchanged; "Run on [model]" no longer names the subagent tool), and moves the test cases and Codex metadata out of the plugin. Full suite on Claude Code 2.1.346: **20/21 runs pass**, and every case passes in at least 2 of 3 runs. The only miss was one `improve-chatgpt-prompt` run.

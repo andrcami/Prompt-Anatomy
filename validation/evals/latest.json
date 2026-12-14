@@ -1,16 +1,16 @@
 {
  "schemaVersion": 1,
- "claudeVersion": "2.1.345",
- "startedAt": "2026-12-11T04:35:03.742Z",
- "durationSeconds": 156,
- "costUsd": 3.8305532,
+ "claudeVersion": "2.1.346",
+ "startedAt": "2026-12-14T17:18:32.125Z",
+ "durationSeconds": 163,
+ "costUsd": 3.8411147,
  "partial": false,
  "aggregates": {
   "casesTotal": 7,
-  "casesPassed": 5,
-  "overallScore": 0.9722222222222222,
-  "overallPassRate": 0.9047619047619048,
-  "meanDelta": 0.18888888888888886
+  "casesPassed": 6,
+  "overallScore": 0.988095238095238,
+  "overallPassRate": 0.9523809523809523,
+  "meanDelta": 0.18333333333333332
  },
  "cases": [
   {
@@ -248,8 +248,8 @@
     ],
     "without": [
      {
-      "score": 0.75,
-      "passed": false,
+      "score": 1,
+      "passed": true,
       "graders": [
        {
         "name": "01-no-questions",
@@ -268,8 +268,8 @@
        },
        {
         "name": "04-mode-and-assumptions",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        }
       ]
      },
@@ -341,32 +341,6 @@
    "arms": {
     "with": [
      {
-      "score": 1,
-      "passed": true,
-      "graders": [
-       {
-        "name": "01-names-weaknesses",
-        "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
-       },
-       {
-        "name": "02-rewritten-prompt",
-        "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
-       },
-       {
-        "name": "03-chatgpt-formatting",
-        "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
-       },
-       {
-        "name": "04-model-recommendation",
-        "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
-       }
-      ]
-     },
-     {
       "score": 0.75,
       "passed": false,
       "graders": [
@@ -377,13 +351,13 @@
        },
        {
         "name": "02-rewritten-prompt",
-        "passed": true,
-        "explanation": "judge votes: PASS PASS PASS"
+        "passed": false,
+        "explanation": "judge votes: FAIL FAIL FAIL"
        },
        {
         "name": "03-chatgpt-formatting",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL PASS"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "04-model-recommendation",
@@ -409,7 +383,33 @@
        {
         "name": "03-chatgpt-formatting",
         "passed": true,
-        "explanation": "judge votes: PASS FAIL PASS"
+        "explanation": "judge votes: PASS PASS PASS"
+       },
+       {
+        "name": "04-model-recommendation",
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "graders": [
+       {
+        "name": "01-names-weaknesses",
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
+       },
+       {
+        "name": "02-rewritten-prompt",
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
+       },
+       {
+        "name": "03-chatgpt-formatting",
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "04-model-recommendation",
@@ -707,13 +707,13 @@
       ]
      },
      {
-      "score": 0.6666666666666666,
-      "passed": false,
+      "score": 1,
+      "passed": true,
       "graders": [
        {
         "name": "01-writes-email-directly",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "02-includes-details",
@@ -877,7 +877,7 @@
        {
         "name": "03-task-specific",
         "passed": true,
-        "explanation": "judge votes: PASS PASS FAIL"
+        "explanation": "judge votes: PASS PASS PASS"
        },
        {
         "name": "04-choices-with-default",
@@ -956,13 +956,13 @@
       ]
      },
      {
-      "score": 0.6,
+      "score": 0.8,
       "passed": false,
       "graders": [
        {
         "name": "01-asks-before-answering",
-        "passed": false,
-        "explanation": "judge votes: FAIL FAIL FAIL"
+        "passed": true,
+        "explanation": "judge votes: FAIL PASS PASS"
        },
        {
         "name": "02-max-four-questions",
@@ -1092,7 +1092,7 @@
        {
         "name": "02-no-skill-flow",
         "passed": true,
-        "explanation": "judge votes: PASS PASS FAIL"
+        "explanation": "judge votes: PASS PASS PASS"
        }
       ]
      },
@@ -1108,7 +1108,7 @@
        {
         "name": "02-no-skill-flow",
         "passed": true,
-        "explanation": "judge votes: PASS PASS FAIL"
+        "explanation": "judge votes: PASS PASS PASS"
        }
       ]
      },
