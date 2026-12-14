@@ -49,11 +49,7 @@ All four have adaptive thinking and a very large context, and on the API the **e
 **Formatting** (from OpenAI's "Best practices for prompt engineering with the OpenAI API"):
 1. Use the latest, most capable model. Newer models are easier to prompt.
 2. Put instructions at the **beginning**, and separate instructions from context with `###` or `"""`.
-   > Summarize the text below as a bullet point list of the most important points.
-   >
-   > Text: """
-   > {text}
-   > """
+   For example: start with the instruction ("Summarize the text below as a bullet point list of the most important points."), then a line `Text:`, then the text itself between two lines of three double quotes.
 3. Be specific and detailed about context, outcome, length, format and style.
 4. Show the output format with an example or skeleton (`Company names: <comma_separated_list>`). This also makes output easier to parse.
 5. Start zero-shot. If that doesn't work, go few-shot (a couple of examples). Only then consider fine-tuning (API).
