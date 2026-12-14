@@ -10,7 +10,9 @@ sys.stdout.reconfigure(encoding="utf-8")  # findings quote file text, which can 
 
 PATTERNS = {
     "web address": r"https?://|www\.|\b[a-z0-9-]+\.(?:com|ai|org|io|net|dev)\b",
-    "download/install step": r"\bdownload|\binstall",
+    # v1.1.5 and v1.1.6 were refused for platforms.md (download, web address, or link), and the only
+    # "download"-like words left were "upload(s)", all in that file, so match upload too.
+    "download/install step": r"\b(?:down|up)load|\binstall",
     "shell or package manager": r"\b(?:npm|npx|pip|pipx|uvx|curl|wget|brew|apt-get|bash|sudo)\b",
     "variable": r"\$[A-Za-z_{]",
     # no leading \b on tokens: the Directory also matches it inside names such as max_completion_tokens

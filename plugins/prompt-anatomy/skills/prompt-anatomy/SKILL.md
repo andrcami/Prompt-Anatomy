@@ -83,7 +83,7 @@ For a reusable system prompt, include role and purpose, audience, scope (what's 
 
 ### Step 4: Recommend a model and mode
 
-In 1–3 lines, **always name both a model and a mode**. "Claude with web search" names only a mode and is incomplete. Give a **named model** (tier + current name, e.g. "Claude Sonnet 5.5"), a **mode** (web search, research or deep research, extended thinking, file upload, or "default chat"), a **one-line reason** tied to the task, a **step-up or step-down option** when useful, and a **warning** when relevant (e.g. "don't use a model without search, because prices will be stale").
+In 1–3 lines, **always name both a model and a mode**. "Claude with web search" names only a mode and is incomplete. Give a **named model** (tier + current name, e.g. "Claude Sonnet 5.5"), a **mode** (web search, research or deep research, extended thinking, attached files, or "default chat"), a **one-line reason** tied to the task, a **step-up or step-down option** when useful, and a **warning** when relevant (e.g. "don't use a model without search, because prices will be stale").
 
 **On Claude, use Anthropic's model ladder** (from Anthropic's Claude Enterprise consumption guide and its "Choosing a model" guide). Pick the **lowest tier that does the job well**:
 
