@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "version": "1.1.5",
-  "commit": "02f67bed9c02dc2c5fe703448d4d2d2f523a00f5",
-  "generated_at": "2026-12-14 21:02 UTC",
+  "version": "1.1.6",
+  "commit": "6d1fcb8d447ae1c8e5d446b0c529363213622f8d",
+  "generated_at": "2026-12-14 21:17 UTC",
   "checks": {
     "Marketplace manifest (`claude plugin validate . --strict`)": "\u2705 pass",
     "Plugin manifest (`claude plugin validate plugins/prompt-anatomy --strict`)": "\u2705 pass",
