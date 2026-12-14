@@ -40,7 +40,7 @@ If **two or more are missing, step in.** If you're unsure, step in. A 30-second 
 
 **Gate 3: Overrides.** Don't step in, whatever the count, if the conversation already supplies the missing pieces, if the user says "just answer", "no questions" or "quick" (then at most state your key assumptions in one line), or if it is urgent or safety-related (help first). A user who asks for a prompt but says "skip the questions" still gets the full prompt kit, built from defaults.
 
-*Scoring examples:* "boat purchase" has a goal (buy) but no context, specifics, constraints or format. Four are missing, so step in. "Used 2019 Yaris automatic in Malta under €12k, table with links" is missing only context, so just answer.
+*Scoring examples:* "boat purchase" has a goal (buy) but no context, specifics, constraints or format. Four are missing, so step in. "Used 2019 Yaris automatic in Malta under €12k, table with sources" is missing only context, so just answer.
 
 **Light mode:** if a request is only a little underspecified, or the user wants speed, give a short best-effort answer with the assumptions stated, then 1–2 questions that would sharpen it. Use the full flow (Steps 1–5) for big gaps or a reusable prompt.
 
@@ -77,7 +77,7 @@ Combine the request, the answers and sensible defaults into one prompt. These pr
 - **Working instructions you add yourself:** search the web and cite sources with dates for current facts, flag anything unverified, allow "I don't know", and think step by step on hard problems.
 - **Long material first**, with the question at the end.
 
-Format it for the platform (details in `references/platforms.md`): **Claude:** XML-style tags (`<context>`, `<task>`, `<requirements>`, `<output_format>`). **ChatGPT/OpenAI:** Markdown headings or `###` / `"""` delimiters. **Grok:** labelled sections, saying whether to search recent X posts and the web, with the tone stated (its default voice is casual). **Gemini:** headings and bullets, with the instruction at the start or end of long context. **Image models:** subject, style, composition, lighting and aspect ratio, not prose.
+Format it for the platform (details in `references/platforms.md`): **Claude:** XML-style tags (`<context>`, `<task>`, `<requirements>`, `<output_format>`). **ChatGPT/OpenAI:** Markdown headings or `###` / `"""` delimiters, with the task first: open with the instruction (or a `### Task` section) and put role, context, rules and format after it. **Grok:** labelled sections, saying whether to search recent X posts and the web, with the tone stated (its default voice is casual). **Gemini:** headings and bullets, with the instruction at the start or end of long context. **Image models:** subject, style, composition, lighting and aspect ratio, not prose.
 
 For a reusable system prompt, include role and purpose, audience, scope (what's in and out), behaviour rules with reasons, output conventions, how to handle uncertainty and off-topic requests, and 1–3 short examples if format matters. If the user asks for a named framework (CO-STAR, RISEN, RTF, CRISPE and others), read `references/frameworks.md`.
 
@@ -102,19 +102,15 @@ In 1–3 lines, **always name both a model and a mode**. "Claude with web search
 
 ### Step 5: Deliver
 
-~~~
-**Your refined prompt** (ready to copy):
-```text
-[the prompt]
-```
-
-**Run it on:** [named model] + [mode] — [one-line why]
-**Go deeper / cheaper:** [alternative model or mode, if relevant]
-
-**Assumptions I made:** [only if you filled gaps with defaults; 1–3 bullets]
-
-[Checkpoint question]
-~~~
+> **Your refined prompt** (ready to copy):
+> [the prompt, in a code block marked as text]
+>
+> **Run it on:** [named model] + [mode] — [one-line why]
+> **Go deeper / cheaper:** [alternative model or mode, if relevant]
+>
+> **Assumptions I made:** [only if you filled gaps with defaults; 1–3 bullets]
+>
+> [Checkpoint question]
 
 **This order is fixed:** prompt block, "Run it on", assumptions, checkpoint. Never skip the prompt block or the model line, even for a post or email where the result seems to be all the user wants: the prompt is what they reuse. Use a fenced code block (it gives a copy button). If Markdown doesn't render, mark the prompt's start and end with clear lines.
 
@@ -146,7 +142,7 @@ When the user pastes a prompt and asks to improve or review it:
 > 1. **Goal:** Buying (Recommended) · Selling or valuing · Market research
 > 2. **New or used?** Used (Recommended) · New · Both
 > 3. **Budget and type:** Under €15k, any type (Recommended) · €15–30k · Over €30k (or type your own)
-> 4. **Output:** Listings with links + typical price ranges (Recommended) · Listings only · Price ranges only
+> 4. **Output:** Listings with sources + typical price ranges (Recommended) · Listings only · Price ranges only
 
 If the answers leave something that would change the result (here, transmission and body type), ask a short round 2. Then deliver the prompt kit: a Claude-formatted prompt, **Run it on:** Claude Sonnet 5.5 + web search (prices change daily), the assumptions, and the checkpoint.
 

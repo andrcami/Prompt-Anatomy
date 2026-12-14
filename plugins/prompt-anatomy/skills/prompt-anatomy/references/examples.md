@@ -12,7 +12,7 @@ Before/after examples showing the full flow. Use them to calibrate how many ques
 > 1. **Goal:** Buying (Recommended) · Selling or valuing · Market research
 > 2. **New or used?** Used (Recommended) · New · Both
 > 3. **Budget and type:** Under €15k, any type (Recommended) · €15–30k · Over €30k · *(or type your own, e.g. "under €20k, small SUV")*
-> 4. **Output:** Listings with links + typical price ranges (Recommended) · Listings only · Price ranges only
+> 4. **Output:** Listings with sources + typical price ranges (Recommended) · Listings only · Price ranges only
 >
 > Without a question widget, ask the same questions as a numbered list with a default for each, and say the user can reply "defaults".
 
@@ -22,51 +22,46 @@ Re-check: transmission and body type would still change the answer, so a short r
 
 **Delivered:**
 
-````
-**Your refined prompt:**
-```text
-You are a car-buying advisor who knows the Maltese used-car market.
-
-<context>
-I live in Malta and want to buy a used automatic hatchback for personal use. My budget is up to €15,000 all-in.
-</context>
-
-<task>
-Find current listings and typical prices for used automatic hatchbacks in Malta within my budget, so I can shortlist cars to view.
-</task>
-
-<requirements>
-- Search the web for current listings on Maltese dealer websites and classified sites. Prices in EUR.
-- For each car: make/model, year, mileage, fuel type, transmission, price, seller type (dealer/private), link, and the date you saw it.
-- Note whether imported cars include registration tax, because that significantly changes the real cost in Malta.
-- Only include listings you actually found. If you can't verify a price, say so instead of estimating.
-</requirements>
-
-<output_format>
-1. A table of 8–12 listings, sorted by price.
-2. A short "typical price ranges" summary by popular model (3–5 bullets).
-3. Three practical tips for getting good value when buying used in Malta.
-</output_format>
-```
-
-**Run it on:** Claude Sonnet 5.5 + **web search** — a single research question, so Sonnet is the right tier on the ladder; prices change daily, so search must be on.
-**Go deeper:** Research mode for a dealer-by-dealer comparison. Don't use a model without search, because the prices would be stale.
-
-**Assumptions I made:** personal use, any fuel type, no maximum mileage.
-
-How do you want to continue? Run it here (Recommended) · Adjust first · Just the prompt
-````
+> **Your refined prompt** (delivered in a code block marked as text):
+>
+>> You are a car-buying advisor who knows the Maltese used-car market.
+>>
+>> <context>
+>> I live in Malta and want to buy a used automatic hatchback for personal use. My budget is up to €15,000 all-in.
+>> </context>
+>>
+>> <task>
+>> Find current listings and typical prices for used automatic hatchbacks in Malta within my budget, so I can shortlist cars to view.
+>> </task>
+>>
+>> <requirements>
+>> - Search the web for current listings on Maltese dealer websites and classified sites. Prices in EUR.
+>> - For each car: make/model, year, mileage, fuel type, transmission, price, seller type (dealer/private), source page, and the date you saw it.
+>> - Note whether imported cars include registration tax, because that significantly changes the real cost in Malta.
+>> - Only include listings you actually found. If you can't verify a price, say so instead of estimating.
+>> </requirements>
+>>
+>> <output_format>
+>> 1. A table of 8–12 listings, sorted by price.
+>> 2. A short "typical price ranges" summary by popular model (3–5 bullets).
+>> 3. Three practical tips for getting good value when buying used in Malta.
+>> </output_format>
+>
+> **Run it on:** Claude Sonnet 5.5 + **web search** — a single research question, so Sonnet is the right tier on the ladder; prices change daily, so search must be on.
+> **Go deeper:** Research mode for a dealer-by-dealer comparison. Don't use a model without search, because the prices would be stale.
+>
+> **Assumptions I made:** personal use, any fuel type, no maximum mileage.
+>
+> How do you want to continue? Run it here (Recommended) · Adjust first · Just the prompt
 
 **User:** Run it here
 
 **Result** (the answer always opens with a rule and a labelled heading, and follows the prompt's `<output_format>` exactly):
 
-```
----
-**Result (Claude Sonnet 5.5)**
-
-| # | Make/model | Year | Mileage | ... |
-```
+> ---
+> **Result (Claude Sonnet 5.5)**
+>
+> | # | Make/model | Year | Mileage | ... |
 
 ---
 
@@ -81,18 +76,16 @@ How do you want to continue? Run it here (Recommended) · Adjust first · Just t
 > 4. **Length:** a) short (≈50 words) b) medium (≈120 words) c) story-style (≈250 words) (default: b)
 
 **Delivered prompt (OpenAI style, instructions first, `"""` delimiters):**
-```text
-Write a LinkedIn post announcing my new job. Use a professional, grateful tone and about 120 words. Write in the first person, with 1–2 short paragraphs and no more than 3 relevant hashtags at the end. Avoid clichés like "I'm thrilled to announce"; open with a specific detail instead.
-
-Details:
-"""
-New role: Senior Data Analyst at Acme Logistics
-Previous company: Beta Retail (3 years)
-Mention: thanks to my Beta Retail team; I'll be working on supply-chain forecasting
-"""
-
-Give me 2 variations so I can choose.
-```
+> Write a LinkedIn post announcing my new job. Use a professional, grateful tone and about 120 words. Write in the first person, with 1–2 short paragraphs and no more than 3 relevant hashtags at the end. Avoid clichés like "I'm thrilled to announce"; open with a specific detail instead.
+>
+> Details:
+> """
+> New role: Senior Data Analyst at Acme Logistics
+> Previous company: Beta Retail (3 years)
+> Mention: thanks to my Beta Retail team; I'll be working on supply-chain forecasting
+> """
+>
+> Give me 2 variations so I can choose.
 **Run it on:** ChatGPT's default model + default chat. Writing doesn't need a reasoning model or search.
 
 Then the checkpoint: Run it here (here = this conversation, if it's ChatGPT) · Adjust first · Just the prompt. When the prompt is meant for another platform, "Just the prompt" is the natural choice. Offer to run it here only if the current assistant can do the task as well.
