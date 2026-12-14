@@ -82,6 +82,8 @@ Test cases live in `evals/prompt-anatomy/`, outside the plugin folder, so the Di
 ./scripts/eval.sh -j 4 --json eval.json
 ```
 
+The results and the HTML report go to `evals/prompt-anatomy/results/<timestamp>/` (git ignores this folder). The script needs a Claude Code version that has the `--trust-plugin` and `-j` options; 2.1.263 doesn't.
+
 ## Privacy
 
 The skill collects, stores and sends no data. See [plugins/prompt-anatomy/PRIVACY.md](plugins/prompt-anatomy/PRIVACY.md).
