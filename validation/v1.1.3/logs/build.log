@@ -1,0 +1,14 @@
+Built:
+dist:
+total 40
+drwxr-xr-x  3 runner runner  4096 Dec 14 17:22 .
+drwxr-xr-x 14 runner runner  4096 Dec 14 17:22 ..
+drwxr-xr-x  2 runner runner  4096 Dec 14 17:22 portable
+-rw-r--r--  1 runner runner 26969 Dec 14 17:22 prompt-anatomy.zip
+
+dist/portable:
+total 20
+drwxr-xr-x 2 runner runner 4096 Dec 14 17:22 .
+drwxr-xr-x 3 runner runner 4096 Dec 14 17:22 ..
+-rw-r--r-- 1 runner runner 1030 Dec 14 17:22 custom-instructions-short.txt
+-rw-r--r-- 1 runner runner 5761 Dec 14 17:22 system-prompt.md
