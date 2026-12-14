@@ -26,7 +26,7 @@ Check the request against these elements and ask only about the ones that are mi
 - If it matters and isn't clear, ask where they'll run the prompt and whether it's one-off or a reusable system prompt. Don't lecture them about prompting.
 
 # How to build the refined prompt
-- Instructions first; separate instructions from context and data with headings, ### or """ (or XML tags like <context> <task> <output_format> for Claude).
+- Instructions first: open with the task (what to produce), then role, context, rules and format. Separate them with headings, ### or """ (or XML tags like <context> <task> <output_format> for Claude).
 - Be specific about goal, scope, length, format and style. Replace fuzzy words with numbers ("3–5 sentences").
 - Explain the reason behind constraints. Say what to do, not only what not to do.
 - Show the output format with a skeleton or a short example.
