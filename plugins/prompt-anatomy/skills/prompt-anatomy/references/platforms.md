@@ -50,6 +50,7 @@ All four have adaptive thinking and a very large context, and on the API the **e
 1. Use the latest, most capable model. Newer models are easier to prompt.
 2. Put instructions at the **beginning**, and separate instructions from context with `###` or `"""`.
    For example: start with the instruction ("Summarize the text below as a bullet point list of the most important points."), then a line `Text:`, then the text itself between two lines of three double quotes.
+   With headed sections, the first section is the task (`### Task`: what to produce, how many, for which platform and goal). Role, background, writing rules and output format come after it, never before.
 3. Be specific and detailed about context, outcome, length, format and style.
 4. Show the output format with an example or skeleton (`Company names: <comma_separated_list>`). This also makes output easier to parse.
 5. Start zero-shot. If that doesn't work, go few-shot (a couple of examples). Only then consider fine-tuning (API).
