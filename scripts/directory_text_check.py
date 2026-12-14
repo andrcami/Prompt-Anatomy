@@ -1,7 +1,8 @@
 """Scans the plugin folder for text that the Anthropic Directory's policy check refuses for accounts
 that aren't Verified (as of Dec 2026): install, download or shell commands, package-manager names,
 $VARIABLES, settings or credentials file names, Claude Code options, hook names, agent files,
-steps that start another AI agent, and web addresses. The Directory matches words, so this does too.
+steps that start another AI agent (including handing work to another model or session), coding-agent
+product names, and web addresses. The Directory matches words, so this does too.
 The link fields `homepage` and `repository` in plugin.json are allowed.
 Usage: directory_text_check.py <plugin-folder>   (exit 1 if anything matches)"""
 import pathlib, re, sys
@@ -11,10 +12,14 @@ PATTERNS = {
     "download/install step": r"\bdownload|\binstall",
     "shell or package manager": r"\b(?:npm|npx|pip|pipx|uvx|curl|wget|brew|apt-get|bash|sudo)\b",
     "variable": r"\$[A-Za-z_{]",
-    "settings/credentials": r"\bsettings?\b|credential|api[ _-]?key|\btokens?\b|\.mcp\.json|\.env\b",
+    # no leading \b on tokens: the Directory also matches it inside names such as max_completion_tokens
+    "settings/credentials": r"\bsettings?\b|credential|api[ _-]?key|tokens?\b|\.mcp\.json|\.env\b",
     "Claude Code option or file": r"--[a-z][a-z-]+|allowedTools|CLAUDE\.md|\.claude/",
     "hook": r"\bhooks?\b|SessionStart|PreToolUse|PostToolUse|UserPromptSubmit",
     "agent": r"\bagents?\b|subagent|agentic",
+    # handing work to another model or session reads as starting another AI agent (v1.1.3 refusal)
+    "agent-like step": r"\bdelegat|\bspawn|\brun (?:it |the prompt |a task )?on \[|another (?:session|instance)|a task on a chosen",
+    "agent or router product": r"\bclaude code\b|\bcodex\b|\bopenrouter\b",
     "code-like text": r"&#\d+;|window\.[a-z]|\$\{",
 }
 root = pathlib.Path(sys.argv[1])

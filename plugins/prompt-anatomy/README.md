@@ -8,7 +8,7 @@ Turns vague requests into strong prompts. Ask something broad, like *"boat purch
 2. **Asks at most two short rounds of questions.** Round 1 has up to 4 questions. Round 2 is optional, with up to 3 follow-ups built from your answers. Every question has choices with the recommended one first, and "defaults" skips the rest.
 3. **Builds the prompt** for your platform: XML-style tags for Claude, Markdown or `###` delimiters for ChatGPT, labelled sections for Grok, headings for Gemini.
 4. **Recommends a model and a mode**, with a one-line reason and a cheaper or deeper alternative.
-5. **Checks with you before running.** Options: Run it here · Run on [recommended model] · Compare 2 models · Adjust first · Just the prompt. The answer comes back labelled **Result (model name)**.
+5. **Checks with you before running.** Options: Run it here · Switch to the recommended model · Compare two models · Adjust first · Just the prompt. The answer comes back labelled **Result (model name)**.
 
 It also reviews and rewrites prompts you already have.
 
@@ -26,7 +26,7 @@ More examples are in [`skills/prompt-anatomy/references/examples.md`](skills/pro
 
 ## Where it works
 
-Prompt Anatomy works in Claude Code, in the Claude apps (web, desktop and mobile), and in Grok. A copy-paste version is available for ChatGPT and Gemini. Setup guidance for each platform is in the project repository.
+Prompt Anatomy works in Claude (web, desktop, mobile and the coding app) and in Grok. A copy-paste version is available for ChatGPT and Gemini. The project page explains how to add it on each platform.
 
 ## Where the model advice comes from
 
@@ -39,20 +39,20 @@ On Claude, the skill uses a model ladder based on Anthropic's own guidance:
 | Opus | Multi-step work with linked decisions and trade-offs |
 | Fable | The hardest research and long-running multi-step work |
 
-Sources: Anthropic's Claude Enterprise consumption guide (*"when in doubt, Sonnet"*) and its "Choosing a model" and "Models overview" guides. The developer docs suggest starting with Opus for most API workloads. This skill is mostly used in chat, so it follows the consumption guide and defaults to Sonnet.
+Sources: Anthropic's Claude Enterprise consumption guide (*"when in doubt, Sonnet"*) and its "Choosing a model" and "Models overview" guides. The developer docs suggest starting with Opus for most developer workloads. This skill is mostly used in chat, so it follows the consumption guide and defaults to Sonnet.
 
 Other platforms get generic tiers (top reasoning / default / fast). **Model names change often.** The skill names the tier and the current model it knows, and you should pick the newest model in that tier in your model picker.
 
 ## What works where
 
-| Feature | Claude | Other platforms (Grok, ChatGPT, Codex, Gemini) |
+| Feature | Claude | Other platforms (Grok, ChatGPT, Gemini) |
 |---------|--------|-----------------------------------------------|
 | Question widget | Uses the built-in question tool | Falls back to a numbered list with defaults |
-| "Run on [model]" | Runs on another Claude tier, where the session can choose the model for a task | Not offered. "Run it here" or "Just the prompt" instead |
-| Compare 2 models | Where more than one model is reachable | Only through a connected API tool |
+| Switch to the recommended model | Offered where Claude can answer with a different Claude model | Not offered. "Run it here" or "Just the prompt" instead |
+| Compare two models | Where more than one model is available | Only where your assistant can already reach a second model |
 | Memory-aware questions | Skips what Claude already knows about you | Depends on the platform's memory |
 
-Running prompts on OpenAI, Grok or Gemini models happens only through a connected API tool, never through a browser unless you ask.
+Prompt Anatomy answers with an OpenAI, Grok or Gemini model only when your assistant can already reach it, and never opens a browser unless you ask.
 
 ## Privacy
 
