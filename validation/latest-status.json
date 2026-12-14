@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "version": "1.1.4",
-  "commit": "15e552fbd9785b2c197dae460256faf9642d4614",
-  "generated_at": "2026-12-14 18:05 UTC",
+  "version": "1.1.5",
+  "commit": "02f67bed9c02dc2c5fe703448d4d2d2f523a00f5",
+  "generated_at": "2026-12-14 21:02 UTC",
   "checks": {
     "Marketplace manifest (`claude plugin validate . --strict`)": "\u2705 pass",
     "Plugin manifest (`claude plugin validate plugins/prompt-anatomy --strict`)": "\u2705 pass",
@@ -10,7 +10,7 @@
     "Directory text policy: no commands, settings, agent or web-address words in the plugin folder (`scripts/directory_text_check.py`)": "\u2705 pass",
     "Build (`./scripts/build.sh`)": "\u2705 pass",
     "NVIDIA SkillEvaluator Tier 1: quality **98.8/100 (A)**, 0 critical, 0 high, 0 medium, 2 low": "\u2705 pass",
-    "Live evals (`claude plugin eval`): **20/21 runs** pass with the skill; every case passes in at least 2 of 3 runs: yes; mean lift over no skill +0.18": "\u2705 pass"
+    "Live evals (`claude plugin eval`): **20/21 runs** pass with the skill; every case passes in at least 2 of 3 runs: yes; mean lift over no skill +0.33": "\u2705 pass"
   },
   "skillevaluator": {
     "status": "passed",
@@ -45,10 +45,10 @@
     "cases_total": 7,
     "runs_passed": 20,
     "runs_total": 21,
-    "mean_delta": 0.18333333333333332,
+    "mean_delta": 0.3325396825396826,
     "gate": "every case passes in >= 2/3 of its runs",
-    "cost_usd": 3.8411147,
-    "started_at": "2026-12-14T17:18:32.125Z",
+    "cost_usd": 5.061693499999998,
+    "started_at": "2026-12-14T20:33:57.259Z",
     "claude_version": "2.1.346"
   }
 }
