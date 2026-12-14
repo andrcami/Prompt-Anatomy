@@ -9,10 +9,11 @@ Gate rules:
   a known tool-side error listed in TOLERATED_INCOMPLETE. That's reported, never hidden.
 """
 import json, os, subprocess, sys, datetime, pathlib
+sys.stdout.reconfigure(encoding="utf-8")  # the report uses ✅ and ❌; the Windows console default (cp1252) cannot print them
 
 TOLERATED_INCOMPLETE = {"skillspector"}  # its JSON self-check errors on skills with no code (SkillEvaluator 1.0.1)
 out = pathlib.Path(sys.argv[1])
-ex = lambda i: int((out / "logs" / f"{i}.exit").read_text().strip())
+ex = lambda i: int((out / "logs" / f"{i}.exit").read_text(encoding="utf-8").strip())
 checks, ok = [], True
 
 for cid, label in [("marketplace", "Marketplace manifest (`claude plugin validate . --strict`)"),
@@ -27,7 +28,7 @@ for cid, label in [("marketplace", "Marketplace manifest (`claude plugin validat
 se_json = out / "skillevaluator" / "skillevaluator-tier1.json"
 se = {}
 if se_json.exists():
-    d = json.loads(se_json.read_text())
+    d = json.loads(se_json.read_text(encoding="utf-8"))
     sev = d.get("severity_counts", {})
     failed = [r.get("validator") for r in d.get("results", []) if r.get("status") == "failed"]
     incomplete = set(d.get("incomplete_scans") or [])
@@ -49,7 +50,7 @@ else:
 
 ev = None
 if (out / "evals.json").exists():
-    e = json.loads((out / "evals.json").read_text())
+    e = json.loads((out / "evals.json").read_text(encoding="utf-8"))
     agg = e.get("aggregates", {})
     rows = []
     for c in e.get("cases", []):
@@ -70,9 +71,9 @@ if (out / "evals.json").exists():
 def git(*a):
     try: return subprocess.check_output(["git", *a], text=True).strip()
     except Exception: return "unknown"
-version = json.loads(pathlib.Path("plugins/prompt-anatomy/.claude-plugin/plugin.json").read_text())["version"]
+version = json.loads(pathlib.Path("plugins/prompt-anatomy/.claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-tools = (out / "logs" / "versions.txt").read_text().strip().replace("\n", " · ") if (out / "logs" / "versions.txt").exists() else ""
+tools = (out / "logs" / "versions.txt").read_text(encoding="utf-8").strip().replace("\n", " · ") if (out / "logs" / "versions.txt").exists() else ""
 
 lines = [f"# Validation report: Prompt Anatomy v{version}", "",
          f"**Result: {'✅ PASSED' if ok else '❌ FAILED'}** · commit `{git('rev-parse', '--short', 'HEAD')}` · {now}",
@@ -88,8 +89,8 @@ if se:
               *[f"| {k} | {v} |" for k, v in se["validators"].items()], "",
               "The full findings are in [`skillevaluator/skillevaluator-tier1.md`](skillevaluator/skillevaluator-tier1.md). "
               "Command logs are in [`logs/`](logs/)."]
-(out / "SUMMARY.md").write_text("\n".join(lines) + "\n")
+(out / "SUMMARY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 (out / "status.json").write_text(json.dumps({"passed": ok, "version": version, "commit": git("rev-parse", "HEAD"),
-                                             "generated_at": now, "checks": dict(checks), "skillevaluator": se, "evals": ev}, indent=2) + "\n")
+                                             "generated_at": now, "checks": dict(checks), "skillevaluator": se, "evals": ev}, indent=2) + "\n", encoding="utf-8")
 print("\n".join(lines[:10 + len(checks)]))
 sys.exit(0 if ok else 1)
