@@ -36,7 +36,7 @@ On Claude, the skill uses a model ladder based on Anthropic's own guidance:
 |------|---------|
 | Haiku | Simple, single-step, easy-to-check work |
 | **Sonnet (default)** | Everyday writing, comparisons, single research questions |
-| Opus | Multi-step work with linked decisions and trade-offs |
+| Opus | Multi-step work with connected decisions and trade-offs |
 | Fable | The hardest research and long-running multi-step work |
 
 Sources: Anthropic's Claude Enterprise consumption guide (*"when in doubt, Sonnet"*) and its "Choosing a model" and "Models overview" guides. The developer docs suggest starting with Opus for most developer workloads. This skill is mostly used in chat, so it follows the consumption guide and defaults to Sonnet.

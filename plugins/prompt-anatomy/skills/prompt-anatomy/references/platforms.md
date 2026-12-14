@@ -35,7 +35,7 @@ Read this when formatting the final prompt for a platform (Step 3) or recommendi
 |------|-------|---------|
 | Simple | **Claude Haiku 5.5** | Simple, single-step, easy-to-check work: lookups, summaries, short rewrites, classification, extraction |
 | **Default** | **Claude Sonnet 5.5** | Everyday work: writing, comparisons, analysis, Q&A, a single research question with web search. **When in doubt, Sonnet.** |
-| Complex | **Claude Opus 5.5** | Genuinely complex, multi-step work with linked decisions and trade-offs, planning, deep analysis, non-trivial code |
+| Complex | **Claude Opus 5.5** | Genuinely complex, multi-step work with connected decisions and trade-offs, planning, deep analysis, non-trivial code |
 | Hardest | **Claude Fable 5.2** | The hardest open-ended work: deep multi-source research, long-running multi-step tasks |
 
 *Where the default comes from:* Anthropic's developer docs ("Models overview") suggest starting with Opus 5.5 for most API workloads. Anthropic's Claude Enterprise consumption guide says "when in doubt, Sonnet" for chat use. This skill is mostly used in chat, so it follows the consumption guide: default to Sonnet, and step up only when you can name the extra complexity. Judge cost per finished task, not per request.
@@ -71,7 +71,7 @@ All four have adaptive thinking and a very large context, and on the API the **e
 |------|-------------------------|------------|---------|
 | Simple | **Instant** | The current cheapest model (**GPT-6 Luna** *(unverified)*) | Lookups, summaries, short rewrites, classification, extraction |
 | **Default** | The default selection (Instant or **Medium**) | The current workhorse (**GPT-6.2 Sol**) | Everyday writing, comparisons, single research questions (with Search on). **When in doubt, use this.** |
-| Complex | **High** or **Extra High** thinking | The current flagship (**GPT-6.3 Astra**) | Multi-step work with linked decisions, maths, strategy, complex code |
+| Complex | **High** or **Extra High** thinking | The current flagship (**GPT-6.3 Astra**) | Multi-step work with connected decisions, maths, strategy, complex code |
 | Hardest | **Pro** (Pro, Business and Enterprise plans) or **Deep research** | The flagship at the highest reasoning effort | The hardest problems, multi-source research reports |
 
 *Names (checked 2026-12-14):* News coverage confirms **GPT-6.3 Astra** as the new ChatGPT flagship (announced 11 Dec 2026), following **GPT-6.2 Astra** and **GPT-6.2 Sol** (17 Nov 2026; Sol is the cheaper everyday model, close to Astra at about a fifth of the cost). OpenAI's help pages describe the thinking levels above, with Pro on Pro, Business and Enterprise plans, and Free and Go plans on a smaller **Luna** model. Those help pages mix version numbers (5.6, 6 and 6.2), so the exact model behind each level may differ by plan. The roles of **Luna** (cheapest) and **GPT-6.1 Terra** (fast) come from third-party trackers only *(unverified)*. Recommend by tier, and tell the user to pick the newest model in that tier in ChatGPT's model picker.

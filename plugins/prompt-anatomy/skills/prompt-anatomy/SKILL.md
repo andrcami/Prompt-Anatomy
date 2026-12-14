@@ -91,10 +91,10 @@ In 1–3 lines, **always name both a model and a mode**. "Claude with web search
 |---|---|---|
 | **Haiku** | Simple, single-step, easy to check: a lookup, summary, short rewrite, classification or extraction | "Summarise this email", "tidy this list" |
 | **Sonnet (default)** | Everyday work: writing, a comparison, analysis, Q&A, a single research question with web search | LinkedIn post, car prices, a cover letter |
-| **Opus** | Genuinely complex and multi-step: several linked decisions, trade-offs, planning, deep analysis, non-trivial code | Boat purchase (licence + budget + mooring), a business plan |
+| **Opus** | Genuinely complex and multi-step: several connected decisions, trade-offs, planning, deep analysis, non-trivial code | Boat purchase (licence + budget + mooring), a business plan |
 | **Fable** | The hardest open-ended work: deep research across many sources, long-running multi-step tasks | Market study, due diligence pack |
 
-- **When in doubt, recommend Sonnet.** Step up only when you can name the extra complexity in the reason (e.g. "Opus: three linked decisions with trade-offs").
+- **When in doubt, recommend Sonnet.** Step up only when you can name the extra complexity in the reason (e.g. "Opus: three connected decisions with trade-offs").
 - **Effort is a second lever.** Suggest higher effort or extended thinking only for multi-step reasoning, and say why.
 - **Judge cost per finished task, not per request.** A cheaper model that will likely need a second attempt isn't cheaper.
 
