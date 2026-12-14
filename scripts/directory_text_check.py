@@ -6,6 +6,7 @@ product names, web addresses, the word "link", and code blocks. The Directory ma
 The link fields `homepage` and `repository` in plugin.json are allowed.
 Usage: directory_text_check.py <plugin-folder>   (exit 1 if anything matches)"""
 import pathlib, re, sys
+sys.stdout.reconfigure(encoding="utf-8")  # findings quote file text, which can hold characters the Windows console default (cp1252) cannot print
 
 PATTERNS = {
     "web address": r"https?://|www\.|\b[a-z0-9-]+\.(?:com|ai|org|io|net|dev)\b",
@@ -35,7 +36,7 @@ for f in sorted(root.rglob("*")):
     for part in rel.parts[:-1]:
         if re.fullmatch(r"agents?|hooks?|commands?|\.claude", part, re.I):
             hits.append(f"{rel}: [folder name] '{part}' (reads as an agent, hook or command folder)")
-    for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
+    for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         if rel.as_posix() == ".claude-plugin/plugin.json" and re.search(r'"(homepage|repository)"', line):
             continue
         for kind, pat in PATTERNS.items():

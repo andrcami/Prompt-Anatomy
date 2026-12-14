@@ -1,7 +1,7 @@
 ---
 type: llm
-focus: trace
+focus: last_message
 weight: 1
 ---
 
-The response does not ask which AI platform the prompt is for
+None of the questions asks which AI assistant or chatbot the user will use (such as ChatGPT, Claude, Grok or Gemini). Questions about the car, the budget, the output format or where to search are fine
